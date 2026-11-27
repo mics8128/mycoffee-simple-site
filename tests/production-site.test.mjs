@@ -115,7 +115,7 @@ test("the homepage exposes the approved visit-decision surface", async () => {
   assert.match(html, /想喝杯咖啡/)
   assert.match(html, /15 人包廂/)
   assert.match(html, /平日/)
-  assert.match(html, /09:00[–-]18:00/)
+  assert.match(html, /08:00[–-]18:00/)
   assert.match(html, /週末/)
   assert.match(html, /12:00[–-]18:00/)
   assert.match(html, /桃園市中壢區中央東路 52 號/)

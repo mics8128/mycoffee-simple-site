@@ -20,9 +20,9 @@ export const site = {
   hours: {
     weekdays: {
       label: "平日",
-      display: "09:00–18:00",
+      display: "08:00–18:00",
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
+      opens: "08:00",
       closes: "18:00",
     },
     weekends: {
