@@ -18,19 +18,27 @@ export const site = {
     country: "TW",
   },
   hours: {
-    weekdays: {
-      label: "平日",
-      display: "08:00–18:00",
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "08:00",
-      closes: "18:00",
-    },
-    weekends: {
-      label: "週末",
-      display: "12:00–18:00",
-      days: ["Saturday", "Sunday"],
-      opens: "12:00",
-      closes: "18:00",
+    open: [
+      {
+        label: "週二～五",
+        display: "08:00–18:00",
+        days: ["Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "18:00",
+      },
+      {
+        label: "週六日",
+        display: "10:00–18:00",
+        days: ["Saturday", "Sunday"],
+        opens: "10:00",
+        closes: "18:00",
+      },
+    ],
+    closed: { label: "週一", display: "公休" },
+    holidays: {
+      label: "12/20、1/1",
+      display: "公休",
+      dates: ["2026-12-20", "2027-01-01"],
     },
   },
   links: {
@@ -44,6 +52,14 @@ export const site = {
     breakfast: "https://mai-coffee-breakfast.blackbean4096.chatgpt.site/",
   },
 } as const
+
+// Display rows shared by every page that shows opening hours.
+export const hoursRows = [...site.hours.open, site.hours.closed, site.hours.holidays].map(({ label, display }) => ({
+  label,
+  display,
+}))
+
+export const hoursSummary = hoursRows.map((r) => `${r.label} ${r.display}`).join("；")
 
 export const cafeSchema = {
   "@context": "https://schema.org",
@@ -66,11 +82,19 @@ export const cafeSchema = {
     addressCountry: site.address.country,
   },
   hasMap: site.links.maps,
-  openingHoursSpecification: [site.hours.weekdays, site.hours.weekends].map((h) => ({
+  openingHoursSpecification: site.hours.open.map((h) => ({
     "@type": "OpeningHoursSpecification",
     dayOfWeek: h.days,
     opens: h.opens,
     closes: h.closes,
+  })),
+  // Closed all day: opens and closes both 00:00 (schema.org convention).
+  specialOpeningHoursSpecification: site.hours.holidays.dates.map((date) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: date,
+    validThrough: date,
+    opens: "00:00",
+    closes: "00:00",
   })),
   menu: site.links.menu,
   acceptsReservations: true,
@@ -87,7 +111,7 @@ export const cafeSchema = {
 export const faqs = [
   {
     q: "買咖啡 MyCoffee 在哪裡？營業時間是？",
-    a: `買咖啡位於${site.address.display}。平日 ${site.hours.weekdays.display}，週末 ${site.hours.weekends.display}。`,
+    a: `買咖啡位於${site.address.display}。${hoursSummary}。`,
   },
   {
     q: "需要掃碼點餐嗎？",

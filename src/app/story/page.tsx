@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 
 import { ExternalLink, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { cafeSchema, site } from "@/config/site"
+import { cafeSchema, hoursSummary, site } from "@/config/site"
 
 import "../home.css"
 
@@ -133,7 +133,7 @@ export default function StoryPage() {
             <p className="section-label">來店資訊</p>
             <h2 id="visit-title">中央東路 52 號，來聊聊吧。</h2>
             <p className="visit-service-note">
-              平日 {site.hours.weekdays.display}・週末 {site.hours.weekends.display}｜{site.address.display}
+              {hoursSummary}｜{site.address.display}
             </p>
           </div>
           <div className="visit-actions-panel">
