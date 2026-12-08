@@ -1,4 +1,4 @@
-import { faqs, site } from "@/config/site"
+import { faqs, hoursSummary, site } from "@/config/site"
 
 export const dynamic = "force-static"
 
@@ -13,7 +13,7 @@ export function GET() {
 - 前身：迪麥便利商店、法市咖啡
 - 地址：${site.address.display}（郵遞區號 ${site.address.postalCode}）
 - 電話：${site.displayPhone}
-- 營業時間：${site.hours.weekdays.label} ${site.hours.weekdays.display}；${site.hours.weekends.label} ${site.hours.weekends.display}
+- 營業時間：${hoursSummary}
 - 服務：內用、外帶；店員面對面點餐（非掃碼點餐）；外送請洽門市
 - 空間：座位寬敞；15 人包廂，附電視，可作會議室，適合聚會與小型會議
 

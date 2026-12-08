@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-import { site } from "@/config/site"
+import { hoursRows, site } from "@/config/site"
 
 import "./links.css"
 
@@ -103,14 +103,12 @@ export default function LinksPage() {
           <p className="links-handle">@mycoffeetaiwan</p>
           <p className="links-bio">咖啡、輕食，還有坐一下的時間。</p>
           <dl className="links-hours">
-            <div>
-              <dt>{site.hours.weekdays.label}</dt>
-              <dd>{site.hours.weekdays.display}</dd>
-            </div>
-            <div>
-              <dt>{site.hours.weekends.label}</dt>
-              <dd>{site.hours.weekends.display}</dd>
-            </div>
+            {hoursRows.map((r) => (
+              <div key={r.label}>
+                <dt>{r.label}</dt>
+                <dd>{r.display}</dd>
+              </div>
+            ))}
           </dl>
         </header>
 

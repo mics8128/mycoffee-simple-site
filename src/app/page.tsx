@@ -2,7 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { ExternalLink, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { cafeSchema, faqs, site } from "@/config/site"
+import { cafeSchema, faqs, hoursRows, site } from "@/config/site"
 
 import "./home.css"
 
@@ -181,14 +181,12 @@ export default function Home() {
 function Hours() {
   return (
     <dl className="hours" aria-label="營業時間">
-      <div>
-        <dt>{site.hours.weekdays.label}</dt>
-        <dd>{site.hours.weekdays.display}</dd>
-      </div>
-      <div>
-        <dt>{site.hours.weekends.label}</dt>
-        <dd>{site.hours.weekends.display}</dd>
-      </div>
+      {hoursRows.map((r) => (
+        <div key={r.label}>
+          <dt>{r.label}</dt>
+          <dd>{r.display}</dd>
+        </div>
+      ))}
     </dl>
   )
 }
