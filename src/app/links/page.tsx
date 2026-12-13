@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
+import { AnalyticsNotice } from "@/components/site-chrome"
 import { hoursRows, site } from "@/config/site"
 
 import "./links.css"
@@ -157,6 +158,7 @@ export default function LinksPage() {
 
         <footer className="links-footer">
           <Link href="/">mycoffeetaiwan.com</Link>
+          <AnalyticsNotice />
         </footer>
       </div>
     </main>

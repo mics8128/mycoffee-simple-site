@@ -65,7 +65,7 @@ before(async () => {
   server = spawn(
     process.execPath,
     ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", String(port)],
-    { cwd: process.cwd(), env: { ...process.env, NODE_ENV: "production" } },
+    { cwd: process.cwd(), env: { ...process.env, NODE_ENV: "production", VERCEL: "1" } },
   )
 
   server.stdout.on("data", (chunk) => {
@@ -261,6 +261,9 @@ test("every public page has its own title, description and canonical", async () 
 
     assert.equal(response.status, 200, path)
     assert(title && !titles.has(title), `${path} title: ${title}`)
+    assert.match(html, /<summary>網站分析與 Cookie 隱私說明<\/summary>/, path)
+    assert.match(html, /https:\/\/tools\.google\.com\/dlpage\/gaoptout/, path)
+    assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/, path)
     assert(description && !descriptions.has(description), `${path} description`)
     assert.match(html, new RegExp(`<link rel="canonical" href="https://mycoffeetaiwan\\.com${path === "/" ? "/?" : path}"`), path)
     titles.add(title)
@@ -293,4 +296,16 @@ test("responses include the conservative security baseline", async () => {
   assert.equal(response.headers.get("x-frame-options"), "DENY")
   assert.equal(response.headers.get("referrer-policy"), "strict-origin-when-cross-origin")
   assert.equal(response.headers.get("permissions-policy"), "camera=(), microphone=(), geolocation=()")
+})
+
+test("the region endpoint never shares decisions through caches or exposes a country", async () => {
+  for (const [country, analytics] of [["TW", true], ["DE", false], ["US", true], ["XX", false], [null, false]]) {
+    const response = await fetch(`${origin}/api/analytics/region`, {
+      headers: country ? { "x-vercel-ip-country": country } : {},
+    })
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get("cache-control"), "private, no-store")
+    assert.equal(response.headers.get("set-cookie"), null)
+    assert.deepEqual(await response.json(), { analytics })
+  }
 })

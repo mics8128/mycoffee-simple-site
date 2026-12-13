@@ -20,6 +20,12 @@ https://mycoffeetaiwan.com — Next.js 16（App Router），部署在 Vercel。
 
 圖片規則見 `docs/adr/0001-authentic-imagery-boundary.md`：AI 生成圖只能當情境示意，畫面上必須標註「AI 生成情境示意，非店內實景」。
 
+## 網站分析
+
+在 Vercel 建置前設定本站專用的 `NEXT_PUBLIC_GA_MEASUREMENT_ID`（`G-` 加 10 碼大寫英數），並關閉 GA4 網頁串流的「加強型評估」，避免瀏覽器記錄變更重複計數。移除變數後重新建置即可停用。
+
+只統計上列五個公開網頁。每次開啟網站先向本站確認地區，拒絕或無法確認時不載入 Google Analytics。適用地區、Cookie 與退出方式見各頁頁尾「網站分析與 Cookie 隱私說明」。
+
 ## 開發
 
 ```bash

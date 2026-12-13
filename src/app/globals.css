@@ -30,6 +30,28 @@ button {
   font: inherit;
 }
 
+.analytics-notice {
+  max-width: 42rem;
+  padding-block: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.analytics-notice summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+
+.analytics-notice p {
+  margin-block: 0.5rem;
+  text-align: start;
+}
+
+.analytics-notice p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

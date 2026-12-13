@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Geist } from "next/font/google"
 
+import { Analytics } from "@/components/analytics"
 import { site } from "@/config/site"
 
 import "./globals.css"
@@ -53,7 +54,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-Hant" className={geist.variable} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   )
 }

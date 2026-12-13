@@ -52,6 +52,7 @@ export const site = {
   breakfast: "平日（週二～五）08:00–11:00，一杯飲料＋甜甜圈或貝果，49 元起自由配",
   links: {
     menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
+    analyticsOptOut: "https://tools.google.com/dlpage/gaoptout?hl=zh-TW",
     reserve: "https://shop.ichefpos.com/store/139TPDhT/reserve",
     // Google Business Profile (CID), so "導航" opens the shop listing rather than a bare address.
     maps: "https://www.google.com/maps?cid=8784052327471450092",

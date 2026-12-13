@@ -26,6 +26,17 @@ export function SiteHeader() {
   )
 }
 
+export function AnalyticsNotice() {
+  return (
+    <details className="analytics-notice">
+      <summary>網站分析與 Cookie 隱私說明</summary>
+      <p>我們用 Google Analytics 統計哪些頁面有人看。Google 會收到瀏覽頁面與來源網址（不含查詢參數和頁內標記）、裝置與瀏覽器資訊，並可推估大致地區。</p>
+      <p>來自歐盟及其適用地區、冰島、挪威、列支敦斯登、英國、瑞士，或無法判斷地區時，本站不載入 Google Analytics。</p>
+      <p>Google 會用 _ga 開頭的 Cookie 區分訪客。你可以在瀏覽器封鎖或刪除 Cookie，也可以安裝 <ExternalLink href={site.links.analyticsOptOut}>Google Analytics 停用外掛</ExternalLink>退出統計。</p>
+    </details>
+  )
+}
+
 export function SiteFooter() {
   return (
     <footer className="site-footer">
@@ -47,6 +58,7 @@ export function SiteFooter() {
           <Link href="/links">所有連結</Link>
         </nav>
       </div>
+      <div className="page-shell"><AnalyticsNotice /></div>
     </footer>
   )
 }

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:integration": "node --test tests/production-site.test.mjs",
+    "test:integration": "node --test tests/*.test.mjs",
     "check": "bun run lint && bun run build && bun run test:integration"
   },
   "dependencies": {
