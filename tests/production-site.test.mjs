@@ -196,6 +196,8 @@ test("llms.txt gives AI assistants the core brand facts", async () => {
   assert.match(text, /桃園市中壢區中央東路 52 號/)
   assert.match(text, /15 人包廂/)
   assert.match(text, /法市咖啡/)
+  assert.match(text, /^- 服務：內用、外帶；店員面對面點餐（非掃碼點餐）；外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。$/m)
+  assert.doesNotMatch(text, /外送請洽門市/)
   assert(text.includes(expectedLinks.menu))
 })
 
