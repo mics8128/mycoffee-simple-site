@@ -200,11 +200,9 @@
 }
 
 .links-text small {
-  overflow: hidden;
   color: var(--muted);
   font-size: 0.8rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-wrap: pretty;
 }
 
 .links-arrow svg {

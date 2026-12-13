@@ -86,6 +86,10 @@ export default function CoffeePage() {
             <p>
               辦公室、宿舍、出差的旅館，沒有磨豆機也能喝到店裡的豆子。可以單包買、幾包一起買，或選 10 包裝、口味隨機搭配的「風味典藏」濾掛盒，拆開來每天都像在抽一支新的味道。
             </p>
+            <div className="drip-shop">
+              <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
+              <p className="shop-note">{site.dripShopNote}</p>
+            </div>
           </div>
         </section>
 

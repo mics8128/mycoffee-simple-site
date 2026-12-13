@@ -15,6 +15,7 @@ const expectedLinks = {
   menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
   reserve: "https://shop.ichefpos.com/store/139TPDhT/reserve",
   maps: "https://www.google.com/maps?cid=8784052327471450092",
+  dripShop: "https://shopee.tw/product/127168336/56422950370",
   instagram: "https://www.instagram.com/mycoffeetaiwan/",
   facebook: "https://www.facebook.com/mycoffeetaiwan/",
 }
@@ -115,7 +116,16 @@ test("the homepage exposes the approved visit-decision surface", async () => {
   assert.equal(response.status, 200)
   assert.match(html, /<html lang="zh-Hant"/)
   assert.match(html, /想喝杯咖啡/)
-  assert.match(html, /<p class="hero-intro">(?:[^<]|<!-- -->)*跟店員點餐，也可掃碼/)
+  assert.match(html, /跟店員點餐，也可掃碼/)
+  const hero = html.match(/<section class="hero page-shell"[^>]*>(.*?)<\/section>/s)?.[1]
+  assert.ok(hero)
+  assert.deepEqual([...hero.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(m => [m[1], m[2]]), [
+    [expectedLinks.maps, "導航到店"],
+    [expectedLinks.dripShop, "線上買濾掛"],
+  ])
+  assert.match(hero, /蝦皮 10 入：藝妓或百韻，與門市節慶組合不同/)
+  assert.match(hero, /中壢火車站步行約 5 分鐘/)
+  assert.match(hero, /12\/20、1\/1/)
   assert.match(html, /15 人包廂/)
   assert.match(html, /週二～五/)
   assert.match(html, /08:00[–-]18:00/)
@@ -144,7 +154,7 @@ test("the homepage integrates verified dine-in, takeout, and delivery clarity", 
 
   // Integrated service context
   assert.match(html, /店內提供內用與外帶；外送可在 <a[^>]+href="https:\/\/www\.ubereats\.com\/tw\/store\/[^"]+"[^>]*>Uber Eats<\/a>、<a[^>]+href="https:\/\/www\.foodpanda\.com\.tw\/restaurant\/cx7j\/[^"]+"[^>]*>foodpanda<\/a>/)
-  assert.match(html, /歡迎內用與到店外帶；外送請上 <a[^>]+>Uber Eats<\/a> 或 <a[^>]+>foodpanda<\/a>/)
+  assert.match(html, /LINE 詢問包廂/)
   assert.doesNotMatch(html, /外送資訊請洽門市/)
 
   // Nuanced menu platform note
@@ -220,7 +230,9 @@ test("retired routes no longer expose the old experience", async () => {
 
 test("the links page exposes LINE, ordering, reservation, and social profiles", async () => {
   const response = await fetch(`${origin}/links`)
-  const hrefs = hrefsFrom(await response.text())
+  const html = await response.text()
+  const hrefs = hrefsFrom(html)
+  assert.match(html, /蝦皮 10 入：藝妓或百韻，與門市節慶組合不同/)
 
   assert.equal(response.status, 200)
   for (const href of [
@@ -229,6 +241,7 @@ test("the links page exposes LINE, ordering, reservation, and social profiles", 
     expectedLinks.menu,
     expectedLinks.reserve,
     expectedLinks.maps,
+    expectedLinks.dripShop,
     expectedLinks.instagram,
     expectedLinks.facebook,
     "https://www.threads.com/@mycoffeetaiwan",
@@ -297,6 +310,9 @@ test("the coffee page lists beans, drip bags and the holiday gift box", async ()
 
   assert.match(html, /向晴/)
   assert.match(html, /濾掛/)
+  const drip = html.match(/<section [^>]*aria-labelledby="drip-title"[^>]*>(.*?)<\/section>/s)?.[1]
+  assert.ok(drip && hrefsFrom(drip).has(expectedLinks.dripShop))
+  assert.match(drip, /蝦皮 10 入：藝妓或百韻，與門市節慶組合不同/)
   assert.match(html, /聖誕禮盒/)
   assert.doesNotMatch(html, /AI 生成情境示意/)
 })

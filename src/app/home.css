@@ -134,7 +134,7 @@
   grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
   gap: clamp(2rem, 5vw, 5.4rem);
   align-items: center;
-  padding-block: clamp(2.35rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
 
 .hero-copy {
@@ -173,12 +173,15 @@
   line-height: 1.07;
 }
 
-.hero-intro {
-  max-width: 34rem;
-  margin-top: 1.4rem !important;
-  color: #504740;
-  font-size: 1rem;
-  line-height: 1.85;
+.hero h1 {
+  max-width: none;
+  font-size: clamp(1.9rem, 0.75rem + 3.8vw, 4rem);
+  line-height: 1.1;
+}
+
+.hero .hero-address {
+  margin-top: 1rem;
+  font-weight: 650;
 }
 
 .hours {
@@ -207,7 +210,11 @@
 }
 
 .hero .hours {
-  margin-top: 1.75rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem 1rem;
 }
 
 .visit-actions {
@@ -217,7 +224,30 @@
 }
 
 .hero .visit-actions {
-  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.hero .action {
+  min-height: 3.35rem;
+  font-size: 1rem;
+  padding-inline: 0.5rem;
+}
+
+.drip-shop {
+  margin-top: 1.25rem;
+}
+
+.counter-home .shop-note {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+
+.visit .shop-note {
+  color: #c7ced7;
 }
 
 .action {
@@ -717,7 +747,11 @@
 
   .hero {
     gap: 1.8rem;
-    padding-top: 2.25rem;
+    padding-top: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 1rem + 6vw, 3.5rem);
   }
 
   .everyday {
@@ -761,6 +795,14 @@
   }
 }
 
+@media (min-width: 900px), (min-width: 410px) and (max-width: 680px) {
+  .hero .hours {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+}
+
 @media (max-width: 410px) {
   .brand-mark {
     width: 2.75rem;
@@ -775,7 +817,7 @@
     font-size: 0.64rem;
   }
 
-  .counter-home h1 {
+  .story-hero h1 {
     font-size: clamp(2.35rem, 10.5vw, 3.2rem);
   }
 
@@ -804,29 +846,6 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-
-.hero-location-summary {
-  margin-top: 1.5rem;
-}
-
-.hero-address {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin-bottom: 0.5rem;
-}
-
-.hero .hours {
-  margin-top: 0.5rem;
-}
-
-.hero-service-note {
-  margin-top: 0.85rem !important;
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.6;
 }
 
 .menu-platform-note {

@@ -31,6 +31,12 @@ const icons = {
       <path d="M3 6h18M16 10a4 4 0 0 1-8 0" />
     </>
   ),
+  drip: (
+    <>
+      <path d="M5 3h14l-1 3 1 12-1 3H6l-1-3L6 6zM6 6h12M5 18h14" />
+      <path d="M12 9c-1.2 1.5-2 2.6-2 3.7a2 2 0 0 0 4 0C14 11.6 13.2 10.5 12 9z" />
+    </>
+  ),
   breakfast: (
     <>
       <path d="M17 8h1a4 4 0 0 1 0 8h-1" />
@@ -79,11 +85,12 @@ function Icon({ name }: { name: keyof typeof icons }) {
 }
 
 const actions = [
+  { icon: "maps", label: "導航到店", note: site.address.display, href: site.links.maps, tone: "accent" },
+  { icon: "drip", label: "線上買濾掛", note: site.dripShopNote, href: site.links.dripShop },
   { icon: "line", label: "加入 LINE 好友", note: "直接傳訊息問我們", href: site.links.line, tone: "line" },
   { icon: "breakfast", label: "快速早餐訂購", note: "49 元早餐自由配，LINE 預訂取餐", href: site.links.breakfast, tone: "morning" },
-  { icon: "order", label: "線上點餐", note: "iCHEF 最新菜單", href: site.links.menu, tone: "accent" },
+  { icon: "order", label: "線上點餐", note: "iCHEF 最新菜單", href: site.links.menu },
   { icon: "reserve", label: "線上訂位", note: "選好時間，留個位子", href: site.links.reserve },
-  { icon: "maps", label: "導航到店", note: site.address.display, href: site.links.maps },
   { icon: "phone", label: "打電話給我們", note: site.displayPhone, href: `tel:${site.telephone}` },
 ] as const
 

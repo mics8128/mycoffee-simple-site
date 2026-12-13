@@ -38,19 +38,11 @@ export default function Home() {
       <main id="main-content">
         <section className="hero page-shell" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="hero-kicker">中壢咖啡廳｜咖啡、輕食，還有坐一下的時間</p>
+            <p className="hero-kicker">中壢咖啡廳・{site.access.walk}</p>
             <h1 id="hero-title">想喝杯咖啡，<br />就到買咖啡坐坐。</h1>
-            <p className="hero-intro">
-              買咖啡位於桃園市中壢區中央東路 52 號，{site.access.walk}。{site.ordering}想喝什麼，歡迎跟店員聊聊。座位寬敞，也有 15 人包廂可以聚會、開會。
-            </p>
-            <div className="hero-location-summary">
-              <p className="hero-address">{site.address.display}</p>
-              <Hours />
-            </div>
+            <p className="hero-address">{site.address.display}</p>
             <VisitActions />
-            <p className="hero-service-note">
-              店內提供內用與外帶；外送可在 <ExternalLink href={site.links.ubereats}>Uber Eats</ExternalLink>、<ExternalLink href={site.links.foodpanda}>foodpanda</ExternalLink> 點。iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準。
-            </p>
+            <Hours />
           </div>
 
           <figure className="hero-image image-frame">
@@ -95,7 +87,7 @@ export default function Home() {
           </div>
           <div>
             <p>
-              精品半手沖、美式、拿鐵，各種沖煮方式都有。不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。平日早上 08:00–11:00 有 49 元起的早餐自由配，貝果、佛卡夏和甜點全天都能點；實際品項請以當日菜單為準。
+              精品半手沖、美式、拿鐵，各種沖煮方式都有。{site.ordering}不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。平日早上 08:00–11:00 有 49 元起的早餐自由配，貝果、佛卡夏和甜點全天都能點；實際品項請以當日菜單為準。
             </p>
             <p>
               喜歡店裡的咖啡，也可以帶<Link href="/coffee">咖啡豆或濾掛</Link>回家。
@@ -165,12 +157,12 @@ export default function Home() {
             <p className="section-label">來店資訊</p>
             <h2 id="visit-title">中央東路 52 號，來喝杯咖啡。</h2>
             <p className="visit-service-note">
-              歡迎內用與到店外帶；外送請上 <ExternalLink href={site.links.ubereats}>Uber Eats</ExternalLink> 或 <ExternalLink href={site.links.foodpanda}>foodpanda</ExternalLink>，也可以來電（<a href={`tel:${site.telephone}`}>{site.displayPhone}</a>）。
+              店內提供內用與外帶；外送可在 <ExternalLink href={site.links.ubereats}>Uber Eats</ExternalLink>、<ExternalLink href={site.links.foodpanda}>foodpanda</ExternalLink> 點，也可以來電（<a href={`tel:${site.telephone}`}>{site.displayPhone}</a>）。
             </p>
           </div>
           <div className="visit-actions-panel">
             <Hours />
-            <VisitActions compact />
+            <VisitActions />
           </div>
         </section>
       </main>
@@ -194,12 +186,15 @@ function Hours() {
   )
 }
 
-function VisitActions({ compact = false }: { compact?: boolean }) {
+function VisitActions() {
   return (
-    <div className={`visit-actions${compact ? " visit-actions--compact" : ""}`}>
-      <ExternalLink className="action action--primary" href={site.links.menu}>查看最新菜單</ExternalLink>
-      <ExternalLink className="action action--secondary" href={site.links.maps}>導航到店</ExternalLink>
-    </div>
+    <>
+      <div className="visit-actions">
+        <ExternalLink className="action action--primary" href={site.links.maps}>導航到店</ExternalLink>
+        <ExternalLink className="action action--secondary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
+      </div>
+      <p className="shop-note">{site.dripShopNote}</p>
+    </>
   )
 }
 
@@ -209,9 +204,8 @@ function VisitDetails() {
       <p>{site.address.display}</p>
       <div>
         <a href={`tel:${site.telephone}`}>{site.displayPhone}</a>
-        <ExternalLink href={site.links.reserve}>訂位</ExternalLink>
-        <ExternalLink href={site.links.line}>LINE 詢問</ExternalLink>
-        <ExternalLink href={site.links.maps}>在 Maps 開啟</ExternalLink>
+        <ExternalLink href={site.links.reserve}>線上訂位</ExternalLink>
+        <ExternalLink href={site.links.line}>LINE 詢問包廂</ExternalLink>
       </div>
     </address>
   )

@@ -54,12 +54,14 @@ export const site = {
   },
   breakfast: "平日（週二～五）08:00–11:00，一杯飲料＋甜甜圈或貝果，49 元起自由配",
   delivery: "外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。",
+  dripShopNote: "蝦皮 10 入：藝妓或百韻，與門市節慶組合不同。",
   links: {
     menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
     analyticsOptOut: "https://tools.google.com/dlpage/gaoptout?hl=zh-TW",
     reserve: "https://shop.ichefpos.com/store/139TPDhT/reserve",
     // Google Business Profile (CID), so "導航" opens the shop listing rather than a bare address.
     maps: "https://www.google.com/maps?cid=8784052327471450092",
+    dripShop: "https://shopee.tw/product/127168336/56422950370",
     instagram: "https://www.instagram.com/mycoffeetaiwan/",
     facebook: "https://www.facebook.com/mycoffeetaiwan/",
     threads: "https://www.threads.com/@mycoffeetaiwan",
