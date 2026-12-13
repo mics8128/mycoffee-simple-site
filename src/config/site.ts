@@ -1,12 +1,15 @@
+const ordering = "可直接跟店員點餐，也可掃碼，依個人習慣選擇。"
+
 export const site = {
   brandName: "買咖啡 MyCoffee",
   businessName: "買咖啡 MyCoffee | 咖啡輕食",
   alternateNames: ["買咖啡", "MyCoffee", "MyCoffee Taiwan", "mycoffeetaiwan"],
   title: "買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 15 人包廂",
   description:
-    "中壢火車站步行約 5 分鐘的咖啡廳，位於桃園市中壢區中央東路 52 號。精品半手沖、義式咖啡、平日 49 元起早餐與貝果輕食；不用掃碼，店員面對面點餐，座位寬敞，另有 15 人包廂可聚會、開會。",
-  story: "買咖啡的前身是迪麥便利商店，後來開了法市咖啡。二十年前，我們賣起當年風靡一時的榛果咖啡。中間休息了一段時間，如今由兒子接手，在中壢中央東路重新開了新一代的買咖啡：咖啡再次流行，手沖、義式等各種沖煮方式都有人愛；我們不走掃碼點餐，而是保留店員面對面點餐、聊天的人情服務，座位大而寬敞，並有可容納 15 人、附電視、可當會議室的包廂。",
-  slogan: "不用對著手機掃碼，來這裡有人陪你聊聊。",
+    `中壢火車站步行約 5 分鐘的咖啡廳，位於桃園市中壢區中央東路 52 號。精品半手沖、義式咖啡、平日 49 元起早餐與貝果輕食。${ordering}座位寬敞，另有 15 人包廂可聚會、開會。`,
+  story: `買咖啡的前身是迪麥便利商店，後來開了法市咖啡。二十年前，我們賣起當年風靡一時的榛果咖啡。中間休息了一段時間，如今由兒子接手，在中壢中央東路重新開了新一代的買咖啡：咖啡再次流行，手沖、義式等各種沖煮方式都有人愛。${ordering}想聊聊今天喝什麼，店員也樂意陪你挑。座位大而寬敞，並有可容納 15 人、附電視、可當會議室的包廂。`,
+  ordering,
+  slogan: "跟店員點餐或掃碼都可以，想聊聊就聊聊。",
   origin: "https://mycoffeetaiwan.com",
   telephone: "+886-3-422-6209",
   displayPhone: "03 422 6209",
@@ -120,6 +123,7 @@ export const cafeSchema = {
     { "@type": "LocationFeatureSpecification", name: "包廂電視（可作會議室）", value: true },
     { "@type": "LocationFeatureSpecification", name: "寬敞座位", value: true },
     { "@type": "LocationFeatureSpecification", name: "店員面對面點餐", value: true },
+    { "@type": "LocationFeatureSpecification", name: "掃碼點餐", value: true },
   ],
   // Public profiles only; the LINE add-friend link is a contact action, not a profile.
   sameAs: [
@@ -171,8 +175,8 @@ export const faqs = [
     a: "可以。店裡的咖啡豆有 100g 與半磅可選，也有單包濾掛與 10 包裝的濾掛盒，適合自己喝或送人。品項與價格以門市與 iCHEF 菜單為準。",
   },
   {
-    q: "需要掃碼點餐嗎？",
-    a: "不用。直接跟店員點餐，想喝什麼、不確定怎麼選，都可以聊聊；想先看菜單，也可以瀏覽 iCHEF 公開菜單。",
+    q: "到店怎麼點餐？",
+    a: `${ordering}想喝什麼、不確定怎麼選，都可以跟店員聊聊；想先看菜單，也可以瀏覽 iCHEF 公開菜單。`,
   },
   {
     q: "有包廂嗎？可以聚會或開會嗎？",
@@ -207,7 +211,7 @@ export const visitFaqs = [
   },
   {
     q: "一個人去會不會尷尬？",
-    a: "不會。一個人來喝杯咖啡、吃個貝果再去上班上課，剛剛好；店員會直接幫你點餐，不用研究手機介面。",
+    a: `不會。一個人來喝杯咖啡、吃個貝果再去上班上課，剛剛好。${ordering}`,
   },
   {
     q: "包廂怎麼預約？要包場費嗎？",

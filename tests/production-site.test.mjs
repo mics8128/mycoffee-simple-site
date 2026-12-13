@@ -9,6 +9,8 @@ let server
 let serverOutput = ""
 let serverReady = false
 
+const exclusiveOrdering = /非掃碼|不(?:走|用|提供|支援|能|可)?(?:對著手機)?掃碼|只能(?:跟店員|掃碼)|必須掃碼/
+
 const expectedLinks = {
   menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
   reserve: "https://shop.ichefpos.com/store/139TPDhT/reserve",
@@ -113,6 +115,7 @@ test("the homepage exposes the approved visit-decision surface", async () => {
   assert.equal(response.status, 200)
   assert.match(html, /<html lang="zh-Hant"/)
   assert.match(html, /想喝杯咖啡/)
+  assert.match(html, /<p class="hero-intro">(?:[^<]|<!-- -->)*跟店員點餐，也可掃碼/)
   assert.match(html, /15 人包廂/)
   assert.match(html, /週二～五/)
   assert.match(html, /08:00[–-]18:00/)
@@ -166,6 +169,9 @@ test("the homepage exposes canonical search and verified cafe data", async () =>
   assert.match(html, /"validFrom":"2026-12-20","validThrough":"2026-12-20","opens":"00:00","closes":"00:00"/)
   assert.match(html, /"validFrom":"2027-01-01","validThrough":"2027-01-01","opens":"00:00","closes":"00:00"/)
   assert.match(html, /"@type":"FAQPage"/)
+  assert.match(html, /"slogan":"[^"\n]*店員點餐或掃碼/)
+  assert.match(html, /"name":"掃碼點餐","value":true/)
+  assert.match(html, /"text":"可直接跟店員點餐，也可掃碼，依個人習慣選擇。/)
   assert.match(html, /"@type":"WebSite"/)
   assert.match(html, /"geo":\{"@type":"GeoCoordinates"/)
   assert.match(html, /"sameAs":\["https:\/\/www\.google\.com\/maps\?cid=8784052327471450092"/)
@@ -183,6 +189,7 @@ test("the story page tells the brand lineage and labels generated scenes", async
   assert.match(html, /法市咖啡/)
   assert.match(html, /榛果/)
   assert.match(html, /"@type":"AboutPage"/)
+  assert.match(html, /<p>可直接跟店員點餐，也可掃碼，依個人習慣選擇。/)
   assert.equal(html.match(/<figcaption[^>]*>AI 生成情境示意，非店內實景<\/figcaption>/g)?.length, 2)
 })
 
@@ -196,7 +203,8 @@ test("llms.txt gives AI assistants the core brand facts", async () => {
   assert.match(text, /桃園市中壢區中央東路 52 號/)
   assert.match(text, /15 人包廂/)
   assert.match(text, /法市咖啡/)
-  assert.match(text, /^- 服務：內用、外帶；店員面對面點餐（非掃碼點餐）；外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。$/m)
+  assert.match(text, /^- 服務：內用、外帶；可直接跟店員點餐，也可掃碼，依個人習慣選擇。外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。$/m)
+  assert.doesNotMatch(text, exclusiveOrdering)
   assert.doesNotMatch(text, /外送請洽門市/)
   assert(text.includes(expectedLinks.menu))
 })
@@ -267,6 +275,8 @@ test("every public page has its own title, description and canonical", async () 
     assert.match(html, /https:\/\/tools\.google\.com\/dlpage\/gaoptout/, path)
     assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/, path)
     assert(description && !descriptions.has(description), `${path} description`)
+    assert.doesNotMatch(html, exclusiveOrdering, path)
+    if (path === "/" || path === "/story") assert.match(description, /跟店員點餐，也可掃碼/)
     assert.match(html, new RegExp(`<link rel="canonical" href="https://mycoffeetaiwan\\.com${path === "/" ? "/?" : path}"`), path)
     titles.add(title)
     descriptions.add(description)

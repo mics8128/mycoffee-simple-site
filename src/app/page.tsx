@@ -41,7 +41,7 @@ export default function Home() {
             <p className="hero-kicker">中壢咖啡廳｜咖啡、輕食，還有坐一下的時間</p>
             <h1 id="hero-title">想喝杯咖啡，<br />就到買咖啡坐坐。</h1>
             <p className="hero-intro">
-              買咖啡位於桃園市中壢區中央東路 52 號，{site.access.walk}。這裡不用對著手機掃碼，店員會直接幫你點餐、陪你聊兩句；座位寬敞，也有 15 人包廂可以聚會、開會。
+              買咖啡位於桃園市中壢區中央東路 52 號，{site.access.walk}。{site.ordering}想喝什麼，歡迎跟店員聊聊。座位寬敞，也有 15 人包廂可以聚會、開會。
             </p>
             <div className="hero-location-summary">
               <p className="hero-address">{site.address.display}</p>
