@@ -52,7 +52,6 @@ function loadTag(id: string) {
     dataLayer.push(arguments)
   }
   Object.assign(window, { dataLayer, gtag })
-  gtag("js", new Date())
   const script = document.createElement("script")
   script.async = true
   script.fetchPriority = "low"
@@ -84,20 +83,21 @@ export function createPageTracker(id: string | undefined) {
     ready ??= regionAllowsAnalytics()
     if (!(await ready) || !publicPages.includes(location.pathname) || Reflect.get(window, disable)) return
 
-    const first = !gtag
     if (!gtag) {
       guardPrivatePaths(disable)
       gtag = loadTag(id)
-    }
-    // Keep automatic events on the same clean URLs; config would override later sets.
-    gtag("set", fields)
-    if (first) {
-      // Enhanced measurement (including history changes) must also be off on the stream.
-      gtag("config", id, {
+      // `js` can emit a view before `config`. Set safe defaults before either runs.
+      // A config-scoped URL would override later navigation updates.
+      gtag("set", {
+        ...fields,
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
       })
+      gtag("js", new Date())
+      gtag("config", id, { send_page_view: false })
+    } else {
+      gtag("set", fields)
     }
     gtag("event", "page_view", fields)
   }

@@ -128,8 +128,18 @@ test("waits for approval and load; sends one clean view per public navigation", 
   assert.equal(scripts[0].referrerPolicy, "no-referrer")
   const commands = window.dataLayer.map(entry => Array.from(entry))
   const events = commands.filter(([command]) => command === "event")
-  assert.equal(commands.find(([command]) => command === "config")[2].send_page_view, false)
-  assert.deepEqual(commands.filter(([command]) => command === "set").map(entry => entry[1]), events.map(entry => entry[2]))
+  // The real tag can emit an implicit view at `js`, before processing `config`.
+  const defaults = {}
+  for (const [command, value, fields] of commands) {
+    if (command === "set") Object.assign(defaults, value)
+    if (command === "js" || command === "config") {
+      assert.equal(fields?.send_page_view ?? defaults.send_page_view, false, command)
+    }
+    if (command === "event") {
+      assert.equal(defaults.page_location, fields.page_location)
+      assert.equal(defaults.page_referrer, fields.page_referrer)
+    }
+  }
   assert.doesNotMatch(JSON.stringify(window.dataLayer), /secret/)
   assert.deepEqual(events.map(([command, name, fields]) => [command, name, fields.page_location, fields.page_referrer]), [
     ["event", "page_view", `${origin}/`, "https://source.test/path"],
