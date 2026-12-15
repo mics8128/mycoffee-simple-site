@@ -2,16 +2,16 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import {
-  closedWeekdays,
   formatDate,
   monthOf,
   monthWeeks,
   msUntilTaipeiMidnight,
   taipeiToday,
   upcomingClosures,
+  weekdayIndexes,
 } from "../src/components/store-calendar-model.ts"
 
-const weekly = closedWeekdays(["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"])
+const weekly = weekdayIndexes(["Monday"])
 
 test("today follows Taipei, not UTC, across midnight and year end", () => {
   assert.equal(taipeiToday(Date.parse("2026-12-31T15:59:59Z")), "2026-12-31")
@@ -24,10 +24,6 @@ test("month navigation crosses years", () => {
   assert.deepEqual(monthOf("2026-12-15", 1), { year: 2027, month: 1 })
   assert.deepEqual(monthOf("2027-01-31", -1), { year: 2026, month: 12 })
   assert.deepEqual(monthOf("2026-01-31", 1), { year: 2026, month: 2 })
-})
-
-test("weekly closure is derived from open days", () => {
-  assert.deepEqual([...weekly], [1])
 })
 
 test("month grid starts on Sunday and marks closures and today", () => {

@@ -1,7 +1,8 @@
 // 純日期運算，供 StoreCalendar 與測試共用；日期一律為台北 YYYY-MM-DD 字串。
 const dayMs = 86_400_000
-// 台灣自 1979 年起不實施日光節約時間，固定 UTC+8。
+// shortcut: 午夜計時假設台北固定 UTC+8（1979 年起無日光節約），若恢復日光節約再改用 Intl 推算。
 const taipeiOffsetMs = 8 * 3_600_000
+const taipeiDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Taipei" })
 
 export const weekdayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const
 export const weekdayLabels = ["日", "一", "二", "三", "四", "五", "六"] as const
@@ -11,13 +12,12 @@ export type DayClosure = "weekly" | "special" | null
 export type CalendarDay = {
   date: string
   day: number
-  weekday: number
   closure: DayClosure
   isToday: boolean
 }
 
 export function taipeiToday(now = Date.now()) {
-  return new Date(now + taipeiOffsetMs).toISOString().slice(0, 10)
+  return taipeiDate.format(now)
 }
 
 export function msUntilTaipeiMidnight(now = Date.now()) {
@@ -39,14 +39,8 @@ export function monthOf(date: string, offset = 0) {
   return { year: first.getUTCFullYear(), month: first.getUTCMonth() + 1 }
 }
 
-/** 營業日以外的星期即固定公休。 */
-export function closedWeekdays(openDays: readonly string[]) {
-  return new Set(weekdayNames.flatMap((name, i) => (openDays.includes(name) ? [] : [i])))
-}
-
-export function closureOf(date: string, weekly: ReadonlySet<number>, special: ReadonlySet<string>): DayClosure {
-  if (special.has(date)) return "special"
-  return weekly.has(weekdayOf(date)) ? "weekly" : null
+export function weekdayIndexes(days: readonly string[]) {
+  return new Set(days.map((name) => weekdayNames.indexOf(name as (typeof weekdayNames)[number])))
 }
 
 /** 日到六排列的月曆，月初前與月底後以 null 補位。 */
@@ -58,10 +52,12 @@ export function monthWeeks(
   special: ReadonlySet<string>,
 ) {
   const days = new Date(Date.UTC(year, month, 0)).getUTCDate()
-  const cells: (CalendarDay | null)[] = Array(new Date(Date.UTC(year, month - 1, 1)).getUTCDay()).fill(null)
+  const firstWeekday = new Date(Date.UTC(year, month - 1, 1)).getUTCDay()
+  const cells: (CalendarDay | null)[] = Array(firstWeekday).fill(null)
   for (let day = 1; day <= days; day++) {
     const date = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-    cells.push({ date, day, weekday: weekdayOf(date), closure: closureOf(date, weekly, special), isToday: date === today })
+    const closure = special.has(date) ? "special" : weekly.has((firstWeekday + day - 1) % 7) ? "weekly" : null
+    cells.push({ date, day, closure, isToday: date === today })
   }
   while (cells.length % 7) cells.push(null)
   return Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7))
