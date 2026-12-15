@@ -10,7 +10,7 @@ export function GET() {
 
 - 正式名稱：${site.businessName}
 - 也稱：${site.alternateNames.join("、")}
-- 前身：迪麥便利商店、法市咖啡
+- 前身：迪麥便利商店、法市咖啡（與買咖啡同一店面，中央東路 52 號）
 - 地址：${site.address.display}（郵遞區號 ${site.address.postalCode}）
 - 交通：${site.access.walk}，${site.access.landmark}
 - 電話：${site.displayPhone}
