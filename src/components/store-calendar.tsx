@@ -21,6 +21,7 @@ import "./store-calendar.css"
 
 const { open, closed } = site.hours
 const weekly = weekdayIndexes(closed.days)
+const hasWeekly = weekly.size > 0
 const special = new Set(closureDates)
 const specialLabel = "店休"
 
@@ -44,7 +45,7 @@ function subscribeToTaipeiDate(onChange: () => void) {
 function todayStatus(today: string) {
   if (special.has(today)) return `今天${specialLabel}`
   const hours = open.find((h) => (h.days as readonly string[]).includes(weekdayNames[weekdayOf(today)]))
-  return hours ? `今天營業 ${hours.display}` : `今天${closed.label}${closed.display}`
+  return hours ? `今天營業 ${hours.display}` : `今天${closed.display}`
 }
 
 export function StoreCalendar() {
@@ -65,19 +66,23 @@ export function StoreCalendar() {
           )}
           <p className="sc-hours">{open.map((h) => `${h.label} ${h.display}`).join("・")}</p>
           <h3>公休公告</h3>
-          <ul>
-            <li>
-              每{closed.label}固定{closed.display}
-            </li>
-            {today &&
-              upcoming.map((date) => (
-                <li key={date}>
-                  {formatDate(date, today)}
-                  {date === today ? "（今天）" : ""}特殊{specialLabel}
+          {(hasWeekly || upcoming.length > 0) && (
+            <ul>
+              {hasWeekly && (
+                <li>
+                  每{closed.label}固定{closed.display}
                 </li>
-              ))}
-          </ul>
-          {today && upcoming.length === 0 && <p className="sc-empty">目前沒有特殊店休公告。</p>}
+              )}
+              {today &&
+                upcoming.map((date) => (
+                  <li key={date}>
+                    {formatDate(date, today)}
+                    {date === today ? "（今天）" : ""}特殊{specialLabel}
+                  </li>
+                ))}
+            </ul>
+          )}
+          {today && upcoming.length === 0 && <p className="sc-empty">目前沒有{hasWeekly ? "特殊店休" : "公休"}公告。</p>}
           <noscript>
             <p className="sc-empty">特殊店休與月曆需要開啟 JavaScript 才會顯示。</p>
           </noscript>
@@ -142,10 +147,6 @@ function MonthView({ today }: { today: string }) {
           ))}
         </tbody>
       </table>
-
-      <p className="sc-legend">
-        {closed.display}＝每{closed.label}固定{closed.display}；{specialLabel}＝特殊{specialLabel}；粗框＝今天
-      </p>
     </div>
   )
 }
