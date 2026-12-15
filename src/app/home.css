@@ -466,12 +466,16 @@
   max-width: 13ch;
 }
 
-.visit .hours {
-  color: var(--paper);
+/* 深藍區的行事曆入口：次要於導航按鈕，窄螢幕可整句換行。 */
+.visit-calendar-link {
+  max-width: 100%;
+  color: var(--cream-yellow);
+  font-size: 0.85rem;
+  text-wrap: balance;
 }
 
-.visit .hours dt {
-  color: #c7ced7;
+.visit-calendar-link:hover {
+  color: var(--paper);
 }
 
 .visit-actions-panel .visit-actions {

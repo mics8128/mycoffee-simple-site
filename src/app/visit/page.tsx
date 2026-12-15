@@ -3,12 +3,13 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { ExternalLink, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { hoursRows, pageGraph, site, visitFaqs } from "@/config/site"
+import { StoreCalendar } from "@/components/store-calendar"
+import { pageGraph, site, visitFaqs } from "@/config/site"
 
 import "../home.css"
 
 const title = "中壢車站附近咖啡廳｜交通、讀書與筆電座位｜買咖啡 MyCoffee"
-const description = `${site.access.walk}，買咖啡 MyCoffee 在${site.access.landmark}。有插座座位，目前不限時、無低消，假日或人多時以現場公告為準。營業時間、平日早餐預訂和包廂洽詢方式都在這頁。`
+const description = `${site.access.walk}，買咖啡 MyCoffee 在${site.access.landmark}。有插座座位，目前不限時、無低消，假日或人多時以現場公告為準。營業時間、公休行事曆、平日早餐預訂和包廂洽詢方式都在這頁。`
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +23,7 @@ const stay = [
   { title: "帶筆電寫報告", body: "桌面放得下筆電和筆記本。插座座位不保留，想充電，進門先問店員哪裡還有空位。" },
   {
     title: "約朋友聚會或開會",
-    body: <>包廂坐得下 15 人，附電視。包廂不走一般訂位，請來電或傳 LINE 告訴我們日期、人數和餐飲需求，店員會回覆時段與費用。看<Link href="/meeting">15 人包廂洽詢</Link>。</>,
+    body: <>包廂坐得下 {site.capacity} 人，附電視，不走一般訂位。日期、人數和費用請看<Link href="/meeting">{site.capacity} 人包廂洽詢</Link>。</>,
   },
 ]
 
@@ -64,21 +65,14 @@ export default function VisitPage() {
             />
           </figure>
           <div className="space-copy">
-            <p className="section-label">地址與營業時間</p>
-            <h2 id="access-title">幾點開、怎麼走</h2>
+            <p className="section-label">地址與交通</p>
+            <h2 id="access-title">怎麼走、幾點開</h2>
             <p>
-              搭火車到中壢站，或搭國光客運到中壢總站，下車後用 Google 地圖搜尋「買咖啡 MyCoffee」看步行路線。
+              搭火車到中壢站，或搭國光客運到中壢總站，下車後用 Google 地圖搜尋「買咖啡 MyCoffee」看步行路線。營業時間與公休日，看下方<a href="#calendar">營業行事曆</a>。
             </p>
-            <dl className="hours" aria-label="營業時間">
-              {hoursRows.map((r) => (
-                <div key={r.label}>
-                  <dt>{r.label}</dt>
-                  <dd>{r.display}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>早餐：{site.breakfast}。週末 10:00 開門，沒有早餐時段。</p>
-            <p>趕著搭車？可以先用 LINE 預訂<Link href="/breakfast">平日早餐</Link>，最早 08:10 到店取餐。</p>
+            <p>
+              平日早餐 {site.morning.opens}–{site.morning.closes} 供應，週末 {site.hours.open[1].opens} 開門、沒有早餐時段。趕著搭車？可以先預訂<Link href="/breakfast">平日早餐</Link>，最早 {site.morning.pickup} 到店取餐。
+            </p>
             <address className="visit-details">
               <div>
                 <ExternalLink href={site.links.maps}>Google 地圖導航</ExternalLink>
@@ -89,6 +83,8 @@ export default function VisitPage() {
             </address>
           </div>
         </section>
+
+        <StoreCalendar />
 
         <section className="story-promises page-shell" aria-labelledby="stay-title">
           <p className="section-label">座位與包廂</p>

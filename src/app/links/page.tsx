@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-import { hoursRows, site } from "@/config/site"
+import { site } from "@/config/site"
 
 import "./links.css"
 
 const title = "買咖啡 MyCoffee 連結｜LINE、早餐預訂、菜單、訂位與導航"
-const description = "買咖啡 MyCoffee（中壢中央東路 52 號）常用連結：LINE 洽詢、平日早餐預訂（49 元起）、iCHEF 菜單與外帶、一般訂位、Google 地圖導航、蝦皮濾掛，以及 Instagram、Facebook、Threads。"
+const description = `買咖啡 MyCoffee（中壢${site.address.street}）常用連結：LINE 洽詢、平日早餐預訂（${site.morning.price} 元起）、iCHEF 菜單與外帶、一般訂位、Google 地圖導航、營業行事曆、蝦皮濾掛，以及 Instagram、Facebook、Threads。`
 
 export const metadata: Metadata = {
   title,
@@ -55,6 +55,12 @@ const icons = {
       <circle cx="12" cy="10" r="3" />
     </>
   ),
+  calendar: (
+    <>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </>
+  ),
   phone: (
     <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
   ),
@@ -85,9 +91,10 @@ function Icon({ name }: { name: keyof typeof icons }) {
 
 const actions = [
   { icon: "maps", label: "導航到店", note: site.address.display, href: site.links.maps, tone: "accent" },
+  { icon: "calendar", label: "營業時間與公休", note: "看營業行事曆與公休公告", href: site.calendarUrl },
   { icon: "drip", label: "線上買濾掛", note: site.dripShopNote.join(""), href: site.links.dripShop },
   { icon: "line", label: "加入 LINE 好友", note: "問包廂、訂禮盒，傳訊息給我們", href: site.links.line, tone: "line" },
-  { icon: "breakfast", label: "預訂平日早餐", note: "49 元起，最早 08:10 取餐", href: site.links.breakfast, tone: "morning" },
+  { icon: "breakfast", label: "預訂平日早餐", note: `${site.morning.price} 元起，最早 ${site.morning.pickup} 取餐`, href: site.links.breakfast, tone: "morning" },
   { icon: "order", label: "看菜單與外帶", note: "品項與供應時間以 iCHEF 為準", href: site.links.menu },
   { icon: "reserve", label: "線上訂位", note: "一般座位；包廂請來電或 LINE", href: site.links.reserve },
   { icon: "phone", label: "打電話給我們", note: site.displayPhone, href: `tel:${site.telephone}` },
@@ -112,14 +119,6 @@ export default function LinksPage() {
           <h1>{site.brandName}</h1>
           <p className="links-handle">@mycoffeetaiwan</p>
           <p className="links-bio">{site.access.walk}的咖啡輕食店。</p>
-          <dl className="links-hours">
-            {hoursRows.map((r) => (
-              <div key={r.label}>
-                <dt>{r.label}</dt>
-                <dd>{r.display}</dd>
-              </div>
-            ))}
-          </dl>
         </header>
 
         <nav className="links-socials" aria-label="社群">
@@ -166,7 +165,7 @@ export default function LinksPage() {
           <nav aria-label="來店資訊">
             <Link href="/visit">交通與來店</Link>
             <Link href="/breakfast">平日早餐</Link>
-            <Link href="/meeting">15 人包廂洽詢</Link>
+            <Link href="/meeting">{site.capacity} 人包廂洽詢</Link>
           </nav>
           <nav aria-label="網站資訊">
             <Link href="/">mycoffeetaiwan.com</Link>

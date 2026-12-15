@@ -30,8 +30,6 @@ const structuredData = {
   ],
 }
 
-// 首屏只放固定時段；特殊公休日留在下方來店資訊。
-const heroHours = hoursRows.filter((r) => r.label !== site.hours.holidays.label)
 
 export default function Home() {
   return (
@@ -46,7 +44,7 @@ export default function Home() {
             <p className="hero-address">{site.address.display}</p>
             <p className="hero-landmark">{site.access.landmark}</p>
             <VisitActions />
-            <Hours rows={heroHours} />
+            <Hours />
           </div>
 
           <figure className="hero-image image-frame">
@@ -94,7 +92,7 @@ export default function Home() {
               精品半手沖、美式、拿鐵，各種沖煮方式都有。{site.ordering}不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。
             </p>
             <p>
-              <Link href="/breakfast">平日早餐</Link>週二到週五 08:00–11:00 供應，49 元起自由配。貝果、佛卡夏和甜點全天都能點，實際品項請以當日菜單為準。
+              <Link href="/breakfast">平日早餐</Link>{site.morning.price} 元起自由配，供應時段與預訂方式請看早餐頁。貝果、佛卡夏和甜點全天都能點，實際品項請以當日菜單為準。
             </p>
             <p>
               喜歡店裡的咖啡，也可以帶<Link href="/coffee">咖啡豆或濾掛</Link>回家。
@@ -143,7 +141,7 @@ export default function Home() {
               想在中壢車站附近找個地方讀書、用筆電？店裡有大桌面和插座座位，目前不限時。假日或人多時若有調整，以現場公告為準。怎麼走、怎麼選位子，請看<Link href="/visit">交通與來店指南</Link>。
             </p>
             <p>
-              店裡另有一間附電視的包廂，適合聚會或開會。想約時間，請看<Link href="/meeting">15 人包廂洽詢</Link>。
+              店裡另有一間附電視的包廂，適合聚會或開會。想約時間，請看<Link href="/meeting">{site.capacity} 人包廂洽詢</Link>。
             </p>
             <VisitDetails />
           </div>
@@ -165,13 +163,13 @@ export default function Home() {
         <section id="visit" className="visit page-shell" aria-labelledby="visit-title">
           <div>
             <p className="section-label">來店資訊</p>
-            <h2 id="visit-title">中央東路 52 號，來喝杯咖啡。</h2>
+            <h2 id="visit-title">{site.address.street}，來喝杯咖啡。</h2>
             <p className="visit-service-note">
               店內提供內用與外帶；外送可在 <ExternalLink href={site.links.ubereats}>Uber Eats</ExternalLink>、<ExternalLink href={site.links.foodpanda}>foodpanda</ExternalLink> 點，也可以來電（<a href={`tel:${site.telephone}`}>{site.displayPhone}</a>）。
             </p>
           </div>
           <div className="visit-actions-panel">
-            <Hours />
+            <Link className="text-link visit-calendar-link" href={site.calendarUrl}>營業行事曆與公休公告</Link>
             <VisitActions />
           </div>
         </section>
@@ -183,10 +181,10 @@ export default function Home() {
   )
 }
 
-function Hours({ rows = hoursRows }: { rows?: typeof hoursRows }) {
+function Hours() {
   return (
     <dl className="hours" aria-label="營業時間">
-      {rows.map((r) => (
+      {hoursRows.map((r) => (
         <div key={r.label}>
           <dt>{r.label}</dt>
           <dd>{r.display}</dd>

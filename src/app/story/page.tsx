@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 
 import { ExternalLink, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome"
-import { hoursSummary, pageGraph, site } from "@/config/site"
+import { pageGraph, site } from "@/config/site"
 
 import "../home.css"
 
@@ -94,9 +95,9 @@ export default function StoryPage() {
         <section className="visit page-shell" aria-labelledby="visit-title">
           <div>
             <p className="section-label">來店資訊</p>
-            <h2 id="visit-title">中央東路 52 號，來聊聊吧。</h2>
+            <h2 id="visit-title">{site.address.street}，來聊聊吧。</h2>
             <p className="visit-service-note">
-              {hoursSummary}｜{site.address.display}
+              {site.address.display}｜<Link href={site.calendarUrl}>營業時間與公休行事曆</Link>
             </p>
           </div>
           <div className="visit-actions-panel">
