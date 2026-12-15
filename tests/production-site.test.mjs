@@ -274,7 +274,7 @@ test("the shared footer keeps three contact actions and two quiet links", async 
   }
 })
 
-test("the privacy page explains analytics without being indexed or linking to itself", async () => {
+test("the privacy page gives a general notice without being indexed or linking to itself", async () => {
   const response = await fetch(`${origin}/privacy`)
   const html = await response.text()
   const hrefs = hrefsFrom(html)
@@ -283,8 +283,9 @@ test("the privacy page explains analytics without being indexed or linking to it
   assert.match(html, /<link rel="canonical" href="https:\/\/mycoffeetaiwan\.com\/privacy"/)
   assert.match(html, /<meta name="robots" content="noindex, follow"/)
   assert.match(html, /<h1 id="privacy-title">隱私權說明<\/h1>/)
-  assert.match(html, /冰島、挪威、列支敦斯登、英國、瑞士/)
-  assert.match(html, /_ga 開頭的 Cookie/)
+  assert.match(html, /<h2 id="cookie-title">Cookie 設定<\/h2>/)
+  assert.match(html, /<h2 id="external-title">外部網站<\/h2>/)
+  assert.doesNotMatch(html, /冰島|_ga|GA4|page_view|ga-disable/)
   assert(hrefs.has("https://tools.google.com/dlpage/gaoptout?hl=zh-TW"))
   assert(!hrefs.has("/privacy"))
   assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/)

@@ -590,18 +590,10 @@
   font-size: clamp(1.4rem, 2.6vw, 2rem);
 }
 
-.privacy-body :where(p, ul) {
+.privacy-body p {
   margin: 0.85rem 0 0;
   color: #504740;
   line-height: 1.85;
-}
-
-.privacy-body ul {
-  padding-left: 1.25rem;
-}
-
-.privacy-body li + li {
-  margin-top: 0.4rem;
 }
 
 .privacy-body .privacy-updated {
