@@ -775,6 +775,252 @@
   line-height: 1.8;
 }
 
+.story-jump {
+  margin-top: 1rem;
+}
+
+/* /coffee 主推濾掛：照片、每日現磨與選味購買要在豆單之前一次看完。 */
+.drip {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "photo head"
+    "photo body";
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+  scroll-margin-top: 1rem;
+}
+
+.drip-head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.drip h2 {
+  max-width: 14ch;
+  margin-top: 0.65rem;
+}
+
+.drip-lead {
+  max-width: 32rem;
+  margin-top: 1.2rem !important;
+  color: #504740;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.drip-photo {
+  grid-area: photo;
+  min-height: clamp(30rem, 54vw, 46rem);
+}
+
+/* 呼應包裝上的紅色圓形貼紙。 */
+.counter-home .drip-stamp {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  display: grid;
+  width: 7.2rem;
+  aspect-ratio: 1;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--mark-red);
+  box-shadow: 0 0 0 0.3rem var(--paper);
+  color: var(--paper);
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(-8deg);
+}
+
+.drip-stamp span {
+  display: block;
+}
+
+.drip-body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.drip-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drip-steps li {
+  border-top: 0.35rem solid var(--counter-orange);
+  padding-top: 0.75rem;
+}
+
+.drip-steps li:nth-child(2) {
+  border-top-color: var(--cream-yellow);
+}
+
+.drip-steps li:nth-child(3) {
+  border-top-color: var(--cold-blue);
+}
+
+.drip-steps strong,
+.drip-pick li strong {
+  display: block;
+}
+
+.drip-steps span {
+  display: block;
+  margin-top: 0.3rem;
+  color: #504740;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.drip-pick {
+  margin-top: 1.8rem;
+  border: 1px solid var(--ink);
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  background: #fffcf7;
+}
+
+.drip-pick h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.drip-pick ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.drip-pick li {
+  border: 1px solid var(--line);
+  padding: 0.85rem 0.95rem;
+  background: var(--paper);
+}
+
+.drip-pick li strong {
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.drip-pick li span {
+  display: block;
+  margin-top: 0.3rem;
+  color: #504740;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.drip-pick .action {
+  min-width: 13rem;
+}
+
+.counter-home .drip-store {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+  color: #504740;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* 首頁咖啡段的濾掛入口。 */
+.everyday .everyday-drip {
+  margin-top: 1rem;
+  border-left: 0.35rem solid var(--counter-orange);
+  padding: 0.8rem 1rem 0.35rem;
+  background: #fffcf7;
+  color: var(--ink);
+}
+
+.everyday-drip .text-link {
+  display: flex;
+}
+
+@media (max-width: 980px) {
+  .drip-steps {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .drip-steps li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    border-top-width: 0;
+    border-left: 0.35rem solid var(--counter-orange);
+    padding: 0.1rem 0 0.1rem 0.75rem;
+  }
+
+  .drip-steps li:nth-child(2) {
+    border-left-color: var(--cream-yellow);
+  }
+
+  .drip-steps li:nth-child(3) {
+    border-left-color: var(--cold-blue);
+  }
+
+  .drip-steps span {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .drip {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "head"
+      "photo"
+      "body";
+    row-gap: 1.5rem;
+  }
+
+  .drip-photo {
+    min-height: 0;
+    aspect-ratio: 5 / 4;
+  }
+
+  .counter-home .drip-stamp {
+    width: 5.6rem;
+    font-size: 0.92rem;
+  }
+
+  .drip-steps {
+    margin-top: 0;
+  }
+
+  .drip-pick .action {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 410px) {
+  .drip-pick ul {
+    grid-template-columns: 1fr;
+  }
+
+  .drip-steps li {
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+  }
+}
+
+.drip-lead,
+.drip-steps span,
+.drip-pick li span,
+.counter-home .drip-store,
+.everyday .everyday-drip {
+  text-wrap: pretty;
+}
+
 @media (max-width: 680px) {
   .story-chapter,
   .story-promises ul {

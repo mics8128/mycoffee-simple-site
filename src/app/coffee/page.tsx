@@ -6,9 +6,9 @@ import { pageGraph, site } from "@/config/site"
 
 import "../home.css"
 
-const { beans, gift, sizes, storeDripBox } = site.coffee
-const title = `咖啡豆與濾掛｜中壢買咖啡豆、${gift.shortName}・買咖啡 MyCoffee`
-const description = `買咖啡 MyCoffee 中壢門市有咖啡豆（${sizes.join("、")}）和濾掛咖啡，淺焙帶柑橘花香，深焙有可可焦糖。${gift.name} ${gift.tiers.map((t) => t.price).join("／")} 元，${gift.orderBy} 前店內或 LINE 預訂。`
+const { beans, drip, gift, sizes, storeDripBox } = site.coffee
+const title = `咖啡豆與濾掛｜中壢現磨濾掛、咖啡豆、${gift.shortName}・買咖啡 MyCoffee`
+const description = `買咖啡 MyCoffee 的濾掛咖啡${drip.made}，蝦皮 ${drip.shopCount} 入有${drip.shopPicks.map((p) => p.name).join("、")}兩種口味。中壢門市也賣咖啡豆（${sizes.join("、")}），淺焙帶柑橘花香，深焙有可可焦糖。${gift.name} ${gift.tiers.map((t) => t.price).join("／")} 元，${gift.orderBy} 前店內或 LINE 預訂。`
 
 export const metadata: Metadata = {
   title,
@@ -29,13 +29,53 @@ export default function CoffeePage() {
           <p className="section-label">咖啡豆與濾掛</p>
           <h1 id="coffee-page-title">把店裡那杯咖啡的味道，<br />帶回家。</h1>
           <p className="story-lead">
-            在店裡喝到喜歡的那支豆子，可以直接在中壢門市買回家：咖啡豆有 {sizes.join(" 與 ")}，也有一包一杯的濾掛。不確定選哪支，跟店員說說你平常怎麼喝，我們幫你挑。
+            在店裡喝到喜歡的那支豆子，可以直接在中壢門市買回家：咖啡豆有 {sizes.join(" 與 ")}；濾掛{drip.made}，一包一杯。不確定選哪支，跟店員說說你平常怎麼喝，我們幫你挑。
           </p>
+          <a className="text-link story-jump" href="#drip">挑濾掛口味</a>
         </section>
 
         <div className="counter-fascia" aria-hidden="true">
           <span /><span /><span /><span />
         </div>
+
+        <section id="drip" className="drip page-shell" aria-labelledby="drip-title">
+          <div className="drip-head">
+            <p className="section-label">濾掛咖啡</p>
+            <h2 id="drip-title">{drip.made}。</h2>
+            <p className="drip-lead">
+              家裡沒有磨豆機也沒關係。我們在店裡把豆子磨好、做成濾掛，你只要撕開、掛上杯子、倒熱水。
+            </p>
+          </div>
+          <figure className="drip-photo image-frame">
+            <Image
+              src="/coffee/drip-bags-real.webp"
+              alt="三款買咖啡濾掛咖啡包：義式、藝妓、納蘭荷，包裝貼有買咖啡標籤"
+              fill
+              sizes="(max-width: 680px) 100vw, 40vw"
+            />
+            <p className="drip-stamp" aria-hidden="true">{drip.stamp.map((line) => <span key={line}>{line}</span>)}</p>
+          </figure>
+          <div className="drip-body">
+            <ol className="drip-steps" aria-label="從店裡到你的杯子">
+              <li><strong>店裡磨豆</strong><span>磨豆機一轉，整間店都是咖啡香。</span></li>
+              <li><strong>回家拆袋</strong><span>撕開那一下，先聞到咖啡粉的香氣。</span></li>
+              <li><strong>注水</strong><span>熱水分幾次慢慢注，香氣跟著熱氣冒上來。</span></li>
+            </ol>
+            <div className="drip-pick">
+              <h3>蝦皮 {drip.shopCount} 入，挑一種口味</h3>
+              <ul>
+                {drip.shopPicks.map((p) => (
+                  <li key={p.name}><strong>{p.name}</strong><span>{p.taste}</span></li>
+                ))}
+              </ul>
+              <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
+              <p className="shop-note">{site.dripShopNote.map((phrase) => <span key={phrase}>{phrase}</span>)}</p>
+            </div>
+            <p className="drip-store">
+              想多試幾種，來門市買：可以單包買，或選 {storeDripBox} 包裝、口味隨機搭配的「風味典藏」濾掛盒。送禮另有固定組合的<a href="#gift">{gift.name}</a>。
+            </p>
+          </div>
+        </section>
 
         <section className="story-promises page-shell" aria-labelledby="beans-title">
           <p className="section-label">目前的豆子</p>
@@ -54,29 +94,7 @@ export default function CoffeePage() {
           </p>
         </section>
 
-        <section className="space page-shell" aria-labelledby="drip-title">
-          <figure className="space-image image-frame">
-            <Image
-              src="/coffee/drip-bags-real.webp"
-              alt="三款買咖啡濾掛咖啡包：義式、藝妓、納蘭荷，包裝貼有買咖啡標籤"
-              fill
-              sizes="(max-width: 720px) 100vw, 45vw"
-            />
-          </figure>
-          <div className="space-copy">
-            <p className="section-label">濾掛咖啡</p>
-            <h2 id="drip-title">一包一杯，熱水沖下去就好。</h2>
-            <p>
-              在辦公室、宿舍或出差的旅館，沒有磨豆機也能喝到店裡的豆子。可以單包買、幾包一起買，或選 {storeDripBox} 包裝、口味隨機搭配的「風味典藏」濾掛盒。
-            </p>
-            <div className="drip-shop">
-              <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
-              <p className="shop-note">{site.dripShopNote.join("")}</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="space page-shell" aria-labelledby="gift-title">
+        <section id="gift" className="space page-shell" aria-labelledby="gift-title">
           <figure className="space-image image-frame">
             <Image
               src="/coffee/drip-box-real.webp"

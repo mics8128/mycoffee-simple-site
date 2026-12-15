@@ -94,8 +94,9 @@ export default function Home() {
             <p>
               <Link href="/breakfast">平日早餐</Link>{site.morning.price} 元起自由配，供應時段與預訂方式請看早餐頁。貝果、佛卡夏和甜點全天都能點，實際品項請以當日菜單為準。
             </p>
-            <p>
-              喜歡店裡的咖啡，也可以帶<Link href="/coffee">咖啡豆或濾掛</Link>回家。
+            <p className="everyday-drip">
+              想在家喝？濾掛{site.coffee.drip.made}，撕開、掛上杯子、倒熱水就好。
+              <Link className="text-link" href="/coffee#drip">挑濾掛口味</Link>
             </p>
             <p className="menu-platform-note">
               iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準。

@@ -377,14 +377,19 @@ test("group enquiries and breakfast pickups lead to the right channels", async (
   assert(menu.includes(`${site.morning.price + site.morning.latteUpgrade + site.morning.creamCheese} 元`))
 })
 
-test("the coffee page lists beans, drip bags and the holiday gift box", async () => {
+test("the coffee page leads with in-store drip bags before the bean list and the gift box", async () => {
   const html = await (await fetch(`${origin}/coffee`)).text()
+  const home = await (await fetch(origin)).text()
 
   assert.match(html, /向晴/)
-  assert.match(html, /濾掛/)
+  assert.match(html, /<section id="drip"[^>]*aria-labelledby="drip-title"/)
+  assert(html.indexOf('aria-labelledby="drip-title"') < html.indexOf('aria-labelledby="beans-title"'))
   const drip = html.match(/<section [^>]*aria-labelledby="drip-title"[^>]*>(.*?)<\/section>/s)?.[1]
   assert.ok(drip && hrefsFrom(drip).has(expectedLinks.dripShop))
-  assert.match(drip, /蝦皮濾掛 10 入・藝妓或百韻，和店內節慶組合不同/)
+  assert(drip.includes(site.coffee.drip.made))
+  assert.match(drip, /蝦皮濾掛 10 入・藝妓或百韻，(?:<\/span><span>)?和店內節慶組合不同/)
+  assert(hrefsFrom(home).has("/coffee#drip"))
+  assert(home.includes(site.coffee.drip.made))
   assert.match(html, /聖誕禮盒/)
   assert.doesNotMatch(html, /AI 生成情境示意/)
 })

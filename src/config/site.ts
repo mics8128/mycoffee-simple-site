@@ -50,6 +50,19 @@ const coffee = {
   sizes: ["100g", "半磅"],
   // In-store 風味典藏 random box; the Shopee listing is a different product (see dripShopNote).
   storeDripBox: 10,
+  // Confirmed by the shop: drip bags are ground and made in-store every day. Edit only here.
+  // Do not extend to roast date, same-day shipping, made-to-order or sealing claims.
+  drip: {
+    made: "每天在中壢門市現場磨豆製作",
+    stamp: ["每天", "店內現磨"],
+    // Shopee 10-pack flavours. 藝妓 stays at the floral-citrus profile 水洗藝妓 and 花香瑰夏 share,
+    // because the listing does not say which 藝妓 it is; 百韻 follows the bean list below.
+    shopCount: 10,
+    shopPicks: [
+      { name: "藝妓", taste: "花香、柑橘調，明亮的酸甜" },
+      { name: "百韻", taste: "可可、堅果、焦糖，濃郁順口，黑咖啡或加奶都好" },
+    ],
+  },
   beans: [
     { name: "向晴", roast: "偏淺焙", notes: "柑橘・藍莓・白花", about: "衣索比亞三重奏，水洗＋日曬。明亮、果香，適合想喝清爽一點的早晨。" },
     { name: "百韻", roast: "淺中焙", notes: "可可・堅果・焦糖", about: "巴西、衣索比亞、尼加拉瓜、印尼四國拼配，水洗。濃郁順口，黑咖啡或加奶都好。" },
@@ -116,7 +129,7 @@ export const site = {
   capacity,
   coffee,
   delivery: "外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。",
-  dripShopNote: ["蝦皮濾掛 10 入・藝妓或百韻，", "和店內節慶組合不同。"],
+  dripShopNote: [`蝦皮濾掛 ${coffee.drip.shopCount} 入・${coffee.drip.shopPicks.map((p) => p.name).join("或")}，`, "和店內節慶組合不同。"],
   links: {
     menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
     analyticsOptOut: "https://tools.google.com/dlpage/gaoptout?hl=zh-TW",
@@ -237,7 +250,7 @@ export const faqs = [
   },
   {
     q: "可以買咖啡豆或濾掛咖啡嗎？",
-    a: `可以。店裡的咖啡豆有 ${coffee.sizes.join(" 與 ")} 可選，也有單包濾掛與 ${coffee.storeDripBox} 包裝的濾掛盒，適合自己喝或送人。品項與價格以門市與 iCHEF 菜單為準。`,
+    a: `可以。濾掛咖啡${coffee.drip.made}，拆開掛上杯子、熱水注下去就能喝；門市有單包和 ${coffee.storeDripBox} 包裝的風味典藏濾掛盒，蝦皮有 ${coffee.drip.shopCount} 入${coffee.drip.shopPicks.map((p) => p.name).join("或")}。咖啡豆有 ${coffee.sizes.join(" 與 ")} 可選。品項與價格以門市與 iCHEF 菜單為準。`,
   },
   {
     q: "到店怎麼點餐？",
