@@ -7,8 +7,8 @@ import { pageGraph, site } from "@/config/site"
 
 import "../home.css"
 
-const title = "中壢火車站附近咖啡廳包廂｜15 人聚會、開會・買咖啡 MyCoffee"
-const description = `${site.access.walk}，${site.brandName} 有一間坐得下 15 人、附電視的包廂，可以聚會或開小型會議。包廂洽詢請來電 ${site.displayPhone} 或傳 LINE，告訴我們日期和人數，再確認設備與費用。`
+const title = `中壢火車站附近咖啡廳包廂｜${site.capacity} 人聚會、開會・買咖啡 MyCoffee`
+const description = `${site.access.walk}，${site.brandName} 有一間坐得下 ${site.capacity} 人、附電視的包廂，可以聚會或開小型會議。包廂洽詢請來電 ${site.displayPhone} 或傳 LINE，告訴我們日期和人數，再確認設備與費用。`
 
 export const metadata: Metadata = {
   title,
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "包廂坐得下 15 個人嗎？",
-    a: "坐得下。包廂可容納 15 人，朋友聚會、家庭聚餐或當會議室都可以。",
+    q: `包廂坐得下 ${site.capacity} 個人嗎？`,
+    a: `坐得下。包廂可容納 ${site.capacity} 人，朋友聚會、家庭聚餐或當會議室都可以。`,
   },
   {
     q: "想用電視放簡報，要帶什麼？",
@@ -55,7 +55,7 @@ export default function MeetingPage() {
         <section className="hero page-shell" aria-labelledby="meeting-title">
           <div className="hero-copy">
             <p className="hero-kicker">{site.access.walk}</p>
-            <h1 id="meeting-title">15 人包廂，<br />聚會或開會。</h1>
+            <h1 id="meeting-title">{site.capacity} 人包廂，<br />聚會或開會。</h1>
             <p className="story-lead">
               包廂附電視。包廂不走一般訂位，請來電或傳 LINE 告訴我們日期、時段和人數，再一起確認設備與費用。
             </p>

@@ -1,12 +1,89 @@
+// Single source for store facts that change: edit here, every page, llms.txt and JSON-LD follow.
 const ordering = "可直接跟店員點餐，也可掃碼，依個人習慣選擇。"
+
+const week = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const
+type Day = (typeof week)[number]
+
+// Consecutive runs read 週二～五 / 週六日; gaps join with 、 (週一、三); no days → "".
+function dayLabel(days: readonly Day[]) {
+  const runs: number[][] = []
+  week.forEach((d, i) => {
+    if (!days.includes(d)) return
+    const run = runs.at(-1)
+    if (run && run.at(-1) === i - 1) run.push(i)
+    else runs.push([i])
+  })
+  const zh = (i: number) => "一二三四五六日"[i]
+  const parts = runs.map((r) =>
+    r.length === 1 ? zh(r[0]) : r.length === 2 ? zh(r[0]) + zh(r[1]) : `${zh(r[0])}～${zh(r[r.length - 1])}`)
+  return parts.length ? `週${parts.join("、")}` : ""
+}
+
+// Regular weekly hours; days not listed here are the weekly closing days (none listed → no weekly closure shown).
+const openHours: { days: readonly Day[]; opens: string; closes: string }[] = [
+  { days: ["Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "18:00" },
+  { days: ["Saturday", "Sunday"], opens: "10:00", closes: "18:00" },
+]
+const closedDays = week.filter((d) => !openHours.some((h) => h.days.includes(d)))
+
+// Special full-day closures (YYYY-MM-DD): the /visit calendar and JSON-LD read only this list.
+export const closureDates: readonly string[] = ["2026-12-20", "2027-01-01"]
+
+// Weekday breakfast set.
+const morning = {
+  days: ["Tuesday", "Wednesday", "Thursday", "Friday"] as readonly Day[],
+  opens: "08:00",
+  closes: "11:00",
+  // Earliest pickup for LINE pre-orders.
+  pickup: "08:10",
+  price: 49,
+  drinks: ["咖啡", "豆漿", "蘋果汁"],
+  mains: ["甜甜圈", "原味貝果"],
+  latteUpgrade: 20,
+  creamCheese: 20,
+}
+
+const capacity = 15
+
+// Beans and the current gift box. Bean notes: ops/menu-data/coffee-beans-2026-11-26.json in the MyCoffee ops repo.
+const coffee = {
+  sizes: ["100g", "半磅"],
+  // In-store 風味典藏 random box; the Shopee listing is a different product (see dripShopNote).
+  storeDripBox: 10,
+  beans: [
+    { name: "向晴", roast: "偏淺焙", notes: "柑橘・藍莓・白花", about: "衣索比亞三重奏，水洗＋日曬。明亮、果香，適合想喝清爽一點的早晨。" },
+    { name: "百韻", roast: "淺中焙", notes: "可可・堅果・焦糖", about: "巴西、衣索比亞、尼加拉瓜、印尼四國拼配，水洗。濃郁順口，黑咖啡或加奶都好。" },
+    { name: "耶加雪菲", roast: "淺中焙", notes: "花香・柑橘・茶感", about: "清爽、花香，喝起來像一杯有咖啡香的花茶。" },
+    { name: "水洗藝妓", roast: "淺中焙", notes: "牡丹花・葡萄柚・檸檬", about: "花香與柑橘的酸甜，適合慢慢喝、等它變溫的時候。" },
+    { name: "花香瑰夏", roast: "淺焙", notes: "花香・甜橙", about: "衣索比亞，水洗。輕盈的花香與甜橙感。" },
+    { name: "納蘭荷", roast: "深焙", notes: "甜感・堅果・焦糖", about: "香甜順口，不太酸，喜歡厚實口感的人可以從這支開始。" },
+    { name: "極品義式", roast: "中焙", notes: "巧克力・堅果・焦糖", about: "店裡美式與拿鐵的日常用豆，濃郁、穩定。" },
+  ],
+  // Seasonal gift box; dates are the promotion's own M/D wording.
+  gift: {
+    name: "2026 聖誕禮盒",
+    shortName: "聖誕濾掛禮盒",
+    perBox: 10,
+    tiers: [
+      { name: "經典", price: 199, mix: "極品義式 5 包＋百韻 5 包", taste: "濃郁順口" },
+      { name: "精選", price: 299, mix: "百韻 5 包＋耶加雪菲或向晴 5 包", taste: "一濃一亮" },
+      { name: "臻選", price: 399, mix: "水洗藝妓或花香瑰夏 5 包＋耶加雪菲或向晴 5 包", taste: "花香柑橘" },
+    ],
+    orderBy: "12/20",
+    pickupFrom: "12/15",
+    freeShippingOver: "1,500",
+    bulk: "10 盒 95 折、20 盒 9 折",
+    bulkCutoff: "12/15",
+  },
+}
 
 export const site = {
   brandName: "買咖啡 MyCoffee",
   businessName: "買咖啡 MyCoffee | 咖啡輕食",
   alternateNames: ["買咖啡", "MyCoffee", "MyCoffee Taiwan", "mycoffeetaiwan"],
-  title: "買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 15 人包廂",
+  title: `買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 ${capacity} 人包廂`,
   description:
-    `中壢火車站步行約 5 分鐘的咖啡廳，位於桃園市中壢區中央東路 52 號。精品半手沖、義式咖啡、平日 49 元起早餐與貝果輕食。${ordering}座位寬敞，另有 15 人包廂可聚會、開會。`,
+    `中壢火車站步行約 5 分鐘的咖啡廳，位於桃園市中壢區中央東路 52 號。精品半手沖、義式咖啡、平日 ${morning.price} 元起早餐與貝果輕食。${ordering}座位寬敞，另有 ${capacity} 人包廂可聚會、開會。`,
   story: "買咖啡 MyCoffee 所在的桃園市中壢區中央東路 52 號，同一個店面前後掛過三塊招牌，店址沒變過。最早是迪麥便利商店，當年隔壁是新生補習班；據店家回憶，那時便利商店還買不到關東煮，迪麥是最早把關東煮搬進便利商店的，那鍋關東煮是當時學生的最愛。後來同一個店面開了咖啡廳法市咖啡，約二十年前賣起風靡一時的榛果咖啡。現在叫買咖啡 MyCoffee，地板還是當年便利商店的磁磚；店裡賣時下流行的各種烘焙咖啡豆，用店家自己研發的半自動沖煮方法，保留手沖的層次，也讓口感更一致。中壢火車站步行約 5 分鐘。",
   ordering,
   slogan: "跟店員點餐或掃碼都可以，想聊聊就聊聊。",
@@ -29,30 +106,15 @@ export const site = {
   // OpenStreetMap house node for 中央東路 52 號 (Google Maps pin not machine-readable).
   geo: { latitude: 24.95641, longitude: 121.22529 },
   hours: {
-    open: [
-      {
-        label: "週二～五",
-        display: "08:00–18:00",
-        days: ["Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      {
-        label: "週六日",
-        display: "10:00–18:00",
-        days: ["Saturday", "Sunday"],
-        opens: "10:00",
-        closes: "18:00",
-      },
-    ],
-    closed: { label: "週一", display: "公休" },
-    holidays: {
-      label: "12/20、1/1",
-      display: "公休",
-      dates: ["2026-12-20", "2027-01-01"],
-    },
+    open: openHours.map((h) => ({ ...h, label: dayLabel(h.days), display: `${h.opens}–${h.closes}` })),
+    closed: { label: dayLabel(closedDays), display: "公休", days: closedDays },
   },
-  breakfast: "平日（週二～五）08:00–11:00，一杯飲料＋甜甜圈或貝果，49 元起自由配",
+  // Opening calendar with special closures; link here instead of writing dates in copy.
+  calendarUrl: "/visit#calendar",
+  morning: { ...morning, daysLabel: dayLabel(morning.days), total: morning.price + morning.latteUpgrade + morning.creamCheese },
+  breakfast: `平日（${dayLabel(morning.days)}）${morning.opens}–${morning.closes}，一杯飲料＋${morning.mains.join("或")}，${morning.price} 元起自由配`,
+  capacity,
+  coffee,
   delivery: "外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。",
   dripShopNote: ["蝦皮濾掛 10 入・藝妓或百韻，", "和店內節慶組合不同。"],
   links: {
@@ -73,10 +135,10 @@ export const site = {
 } as const
 
 // Display rows shared by every page that shows opening hours.
-export const hoursRows = [...site.hours.open, site.hours.closed, site.hours.holidays].map(({ label, display }) => ({
-  label,
-  display,
-}))
+// The weekly-closed row disappears when every weekday is open.
+export const hoursRows = [...site.hours.open, site.hours.closed]
+  .filter((r) => r.days.length)
+  .map(({ label, display }) => ({ label, display }))
 
 export const hoursSummary = hoursRows.map((r) => `${r.label} ${r.display}`).join("；")
 
@@ -109,7 +171,7 @@ export const cafeSchema = {
     closes: h.closes,
   })),
   // Closed all day: opens and closes both 00:00 (schema.org convention).
-  specialOpeningHoursSpecification: site.hours.holidays.dates.map((date) => ({
+  specialOpeningHoursSpecification: closureDates.map((date) => ({
     "@type": "OpeningHoursSpecification",
     validFrom: date,
     validThrough: date,
@@ -121,7 +183,7 @@ export const cafeSchema = {
   priceRange: "NT$50–200",
   servesCuisine: ["咖啡", "手沖咖啡", "早餐", "貝果", "輕食", "甜點"],
   amenityFeature: [
-    { "@type": "LocationFeatureSpecification", name: "15 人包廂", value: true },
+    { "@type": "LocationFeatureSpecification", name: `${capacity} 人包廂`, value: true },
     { "@type": "LocationFeatureSpecification", name: "包廂電視（可作會議室）", value: true },
     { "@type": "LocationFeatureSpecification", name: "寬敞座位", value: true },
     { "@type": "LocationFeatureSpecification", name: "插座座位", value: true },
@@ -163,11 +225,11 @@ export function pageGraph(type: string, path: string, name: string, description:
 export const faqs = [
   {
     q: "買咖啡 MyCoffee 在哪裡？營業時間是？",
-    a: `買咖啡位於${site.address.display}，${site.access.walk}、${site.access.landmark}。${hoursSummary}。`,
+    a: `買咖啡位於${site.address.display}，${site.access.walk}、${site.access.landmark}。${hoursSummary}。特殊公休請看交通與來店頁的營業行事曆。`,
   },
   {
     q: "有早餐嗎？",
-    a: `有。${site.breakfast}；可以到店點，也可以先用 LINE 預訂、到店取餐。週末 10:00 開門，沒有早餐時段，可以點貝果、佛卡夏等輕食。`,
+    a: `有。${site.breakfast}；可以到店點，也可以先用 LINE 預訂、到店取餐。週末沒有早餐自由配，可以點貝果、佛卡夏等輕食。`,
   },
   {
     q: "有手沖咖啡嗎？",
@@ -175,7 +237,7 @@ export const faqs = [
   },
   {
     q: "可以買咖啡豆或濾掛咖啡嗎？",
-    a: "可以。店裡的咖啡豆有 100g 與半磅可選，也有單包濾掛與 10 包裝的濾掛盒，適合自己喝或送人。品項與價格以門市與 iCHEF 菜單為準。",
+    a: `可以。店裡的咖啡豆有 ${coffee.sizes.join(" 與 ")} 可選，也有單包濾掛與 ${coffee.storeDripBox} 包裝的濾掛盒，適合自己喝或送人。品項與價格以門市與 iCHEF 菜單為準。`,
   },
   {
     q: "到店怎麼點餐？",
@@ -183,7 +245,7 @@ export const faqs = [
   },
   {
     q: "有包廂嗎？可以聚會或開會嗎？",
-    a: "有。店內有一間可容納 15 人的包廂，提供電視，可以當會議室使用，適合朋友聚會與小型會議。建議先來電或用 LINE 詢問預約。",
+    a: `有。店內有一間可容納 ${capacity} 人的包廂，提供電視，可以當會議室使用，適合朋友聚會與小型會議。建議先來電或用 LINE 詢問預約。`,
   },
   {
     q: "可以訂位嗎？",
@@ -218,10 +280,13 @@ export const visitFaqs = [
   },
   {
     q: "包廂怎麼預約？要包場費嗎？",
-    a: `包廂坐得下 15 人，附電視。包廂不走一般訂位，請來電 ${site.displayPhone} 或傳 LINE，告訴店員日期、時段、人數和餐飲需求，費用依當次安排說明。`,
+    a: `包廂坐得下 ${capacity} 人，附電視。包廂不走一般訂位，請來電 ${site.displayPhone} 或傳 LINE，告訴店員日期、時段、人數和餐飲需求，費用依當次安排說明。`,
   },
-  {
-    q: "週一有開嗎？",
-    a: `週一公休。另外 ${site.hours.holidays.label} 公休；臨時異動請看 Instagram 限時動態。`,
-  },
+  // Only when there is a weekly closing day.
+  ...(site.hours.closed.days.length
+    ? [{
+      q: `${site.hours.closed.label}有開嗎？`,
+      a: `${site.hours.closed.label}公休。特殊公休日請看交通與來店頁的營業行事曆；臨時異動請看 Instagram 限時動態。`,
+    }]
+    : []),
 ] as const
