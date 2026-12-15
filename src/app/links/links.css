@@ -89,33 +89,6 @@
   font-size: 0.95rem;
 }
 
-.links-hours {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.6rem;
-}
-
-.links-hours div {
-  display: flex;
-  gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--edge);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.8rem;
-}
-
-.links-hours dt {
-  color: var(--muted);
-}
-
-.links-hours dd {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 .links-socials {
   display: flex;
   justify-content: center;

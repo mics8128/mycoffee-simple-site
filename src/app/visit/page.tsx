@@ -70,9 +70,7 @@ export default function VisitPage() {
             <p>
               搭火車到中壢站，或搭國光客運到中壢總站，下車後用 Google 地圖搜尋「買咖啡 MyCoffee」看步行路線。營業時間與公休日，看下方<a href="#calendar">營業行事曆</a>。
             </p>
-            <p>
-              平日早餐 {site.morning.opens}–{site.morning.closes} 供應，週末 {site.hours.open[1].opens} 開門、沒有早餐時段。趕著搭車？可以先預訂<Link href="/breakfast">平日早餐</Link>，最早 {site.morning.pickup} 到店取餐。
-            </p>
+            <p>趕著搭車？可以先預訂<Link href="/breakfast">平日早餐</Link>，最早 {site.morning.pickup} 到店取餐。</p>
             <address className="visit-details">
               <div>
                 <ExternalLink href={site.links.maps}>Google 地圖導航</ExternalLink>
