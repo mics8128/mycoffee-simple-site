@@ -8,7 +8,7 @@ import "../home.css"
 
 const title = "咖啡豆與濾掛｜中壢買咖啡豆、聖誕濾掛禮盒・買咖啡 MyCoffee"
 const description =
-  "在中壢的買咖啡 MyCoffee 門市選購咖啡豆（100g、半磅）與濾掛咖啡：從柑橘花香的淺焙到可可焦糖的深焙。2026 聖誕濾掛禮盒 199／299／399 元，12/20 前店內或 LINE 預訂。"
+  "買咖啡 MyCoffee 中壢門市有咖啡豆（100g、半磅）和濾掛咖啡，淺焙帶柑橘花香，深焙有可可焦糖。2026 聖誕濾掛禮盒 199／299／399 元，12/20 前店內或 LINE 預訂。"
 
 export const metadata: Metadata = {
   title,
@@ -56,7 +56,7 @@ export default function CoffeePage() {
 
         <section className="story-promises page-shell" aria-labelledby="beans-title">
           <p className="section-label">目前的豆子</p>
-          <h2 id="beans-title">明亮的、濃郁的，都有一支適合你。</h2>
+          <h2 id="beans-title">{beans.length} 支豆子，清爽的、濃郁的都有。</h2>
           <ul>
             {beans.map((b) => (
               <li key={b.name}>
@@ -67,7 +67,7 @@ export default function CoffeePage() {
             ))}
           </ul>
           <p className="story-lead">
-            豆單會隨季節調整，價格與現貨以門市和 <ExternalLink href={site.links.menu}>iCHEF 菜單</ExternalLink>為準；可以請店員幫你磨好。
+            豆單隨季節調整，價格和現貨以門市與 <ExternalLink href={site.links.menu}>iCHEF 菜單</ExternalLink>為準。買豆時可以請店員幫你磨好。
           </p>
         </section>
 
@@ -84,7 +84,7 @@ export default function CoffeePage() {
             <p className="section-label">濾掛咖啡</p>
             <h2 id="drip-title">一包一杯，熱水沖下去就好。</h2>
             <p>
-              辦公室、宿舍、出差的旅館，沒有磨豆機也能喝到店裡的豆子。可以單包買、幾包一起買，或選 10 包裝、口味隨機搭配的「風味典藏」濾掛盒，拆開來每天都像在抽一支新的味道。
+              在辦公室、宿舍或出差的旅館，沒有磨豆機也能喝到店裡的豆子。可以單包買、幾包一起買，或選 10 包裝、口味隨機搭配的「風味典藏」濾掛盒。
             </p>
             <div className="drip-shop">
               <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
@@ -104,7 +104,7 @@ export default function CoffeePage() {
           </figure>
           <div className="space-copy">
             <p className="section-label">2026 聖誕禮盒</p>
-            <h2 id="gift-title">交換禮物、送同事，送一盒咖啡香。</h2>
+            <h2 id="gift-title">交換禮物、送同事，送一盒濾掛。</h2>
             <p>每盒 10 包濾掛，三種組合：</p>
             <ul>
               {giftTiers.map((t) => (
@@ -114,8 +114,9 @@ export default function CoffeePage() {
               ))}
             </ul>
             <p>
-              12/20 前在店內或用 LINE 預訂，12/15 起取貨；預訂需先付清或付訂金。企業團購 10 盒 95 折、20 盒 9 折，12/15 截單。也可以寄送，滿 1,500 元免運，未滿運費另計。12/20 之後現場有貨就賣。
+              12/20 前到店或用 LINE 預訂，需先付清或付訂金，12/15 起取貨。也可以寄送，滿 1,500 元免運，未滿運費另計。
             </p>
+            <p>企業團購 10 盒 95 折、20 盒 9 折，12/15 截單。12/20 之後，現場有貨就賣。</p>
             <div className="visit-actions visit-actions--compact">
               <ExternalLink className="action action--primary" href={site.links.line}>LINE 預訂禮盒</ExternalLink>
             </div>

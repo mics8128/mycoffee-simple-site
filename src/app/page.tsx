@@ -76,9 +76,9 @@ export default function Home() {
           </figure>
           <div className="space-copy">
             <p className="section-label">品牌故事</p>
-            <h2 id="story-title">那杯榛果香，<br />換下一代來煮。</h2>
+            <h2 id="story-title">那杯榛果香，<br />來自法市咖啡。</h2>
             <p>
-              從迪麥便利商店到法市咖啡，二十年前，我們賣起當年風靡一時的榛果咖啡。休息了一段時間後，兒子接手，在中壢重新開了買咖啡——咖啡變得更講究了，但我們想留下的，還是那份面對面的人情味。
+              從迪麥便利商店到法市咖啡，約二十年前，我們賣起當年風靡一時的榛果咖啡。現在的店叫買咖啡，在中壢中央東路 52 號。
             </p>
             <Link className="text-link" href="/story">閱讀完整品牌故事</Link>
           </div>

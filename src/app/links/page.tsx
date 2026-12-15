@@ -7,8 +7,8 @@ import { hoursRows, site } from "@/config/site"
 
 import "./links.css"
 
-const title = "買咖啡 MyCoffee 連結｜LINE、早餐預訂、點餐、訂位與導航"
-const description = "買咖啡 MyCoffee（中壢中央東路 52 號）的所有連結：加入 LINE、49 元早餐預訂、iCHEF 線上點餐與訂位、Google 地圖導航，以及 Instagram、Facebook、Threads。"
+const title = "買咖啡 MyCoffee 連結｜LINE、早餐預訂、菜單、訂位與導航"
+const description = "買咖啡 MyCoffee（中壢中央東路 52 號）常用連結：LINE 洽詢、平日早餐預訂（49 元起）、iCHEF 菜單與一般訂位、Google 地圖導航、蝦皮濾掛，以及 Instagram、Facebook、Threads。"
 
 export const metadata: Metadata = {
   title,
@@ -87,10 +87,10 @@ function Icon({ name }: { name: keyof typeof icons }) {
 const actions = [
   { icon: "maps", label: "導航到店", note: site.address.display, href: site.links.maps, tone: "accent" },
   { icon: "drip", label: "線上買濾掛", note: site.dripShopNote.join(""), href: site.links.dripShop },
-  { icon: "line", label: "加入 LINE 好友", note: "直接傳訊息問我們", href: site.links.line, tone: "line" },
-  { icon: "breakfast", label: "快速早餐訂購", note: "49 元早餐自由配，LINE 預訂取餐", href: site.links.breakfast, tone: "morning" },
-  { icon: "order", label: "線上點餐", note: "iCHEF 最新菜單", href: site.links.menu },
-  { icon: "reserve", label: "線上訂位", note: "選好時間，留個位子", href: site.links.reserve },
+  { icon: "line", label: "加入 LINE 好友", note: "問包廂、訂禮盒，傳訊息給我們", href: site.links.line, tone: "line" },
+  { icon: "breakfast", label: "預訂平日早餐", note: "49 元起，最早 08:10 取餐", href: site.links.breakfast, tone: "morning" },
+  { icon: "order", label: "查看最新菜單", note: "iCHEF 菜單與價格", href: site.links.menu },
+  { icon: "reserve", label: "線上訂位", note: "一般座位；包廂請來電或 LINE", href: site.links.reserve },
   { icon: "phone", label: "打電話給我們", note: site.displayPhone, href: `tel:${site.telephone}` },
 ] as const
 
@@ -112,7 +112,7 @@ export default function LinksPage() {
           <Image className="links-avatar" src="/brand/mycoffee-mark.png" alt="" width={96} height={96} />
           <h1>{site.brandName}</h1>
           <p className="links-handle">@mycoffeetaiwan</p>
-          <p className="links-bio">咖啡、輕食，還有坐一下的時間。</p>
+          <p className="links-bio">{site.access.walk}的咖啡輕食店。</p>
           <dl className="links-hours">
             {hoursRows.map((r) => (
               <div key={r.label}>

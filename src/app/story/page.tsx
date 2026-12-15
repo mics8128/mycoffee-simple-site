@@ -8,7 +8,7 @@ import "../home.css"
 
 const title = "品牌故事｜從迪麥便利商店、法市咖啡到中壢買咖啡 MyCoffee"
 const description =
-  `買咖啡 MyCoffee 的故事：從迪麥便利商店、法市咖啡，到二十年前賣起當年風靡一時的榛果咖啡；休息一段時間後，由第二代在中壢火車站附近重新開店，保留面對面聊天的人情味。${site.ordering}`
+  `買咖啡 MyCoffee 的前身是迪麥便利商店和法市咖啡，約二十年前，法市咖啡賣起當年風靡一時的榛果咖啡。現在的買咖啡在${site.address.display}，${site.access.walk}。`
 
 export const metadata: Metadata = {
   title,
@@ -19,65 +19,24 @@ export const metadata: Metadata = {
 
 const chapters = [
   {
-    label: "起點",
-    title: "巷口的迪麥便利商店",
+    label: "最早",
+    title: "迪麥便利商店",
     image: "/story/retro-shop-scene.webp",
     alt: "復古便利商店櫃台與咖啡機（AI 生成情境示意）",
-    body: [
-      "故事從一間便利商店開始。那時候的櫃台不只是結帳的地方——熟客進門，先聊兩句天氣，再問問家裡的近況。",
-      "櫃台旁的那台咖啡機，煮出了我們和咖啡最早的緣分：原來一杯咖啡，可以讓人多停留一下。",
-    ],
+    body: ["買咖啡最早是迪麥便利商店，櫃台旁擺著一台咖啡機。"],
   },
   {
-    label: "二十年前",
-    title: "法市咖啡，和那陣榛果香",
+    label: "約二十年前",
+    title: "法市咖啡的榛果咖啡",
     image: "/story/retro-hazelnut-scene.webp",
     alt: "復古咖啡館桌上的一杯榛果拿鐵（AI 生成情境示意）",
-    body: [
-      "後來我們開了咖啡廳「法市咖啡」，也賣起當年風靡一時的榛果咖啡。豆袋一打開，整間店都是甜甜的堅果香。",
-      "對很多人來說，那是第一次坐進咖啡館、第一次點一杯「有味道的咖啡」。我們記得的不是生意多好，而是客人捧著杯子、慢慢說話的樣子。",
-    ],
-  },
-  {
-    label: "休息",
-    title: "店門暫時拉下",
-    body: [
-      "再後來，我們停下腳步，休息了一段時間。",
-      "店關了，人情沒有斷。偶爾在路上遇到老客人，還是會被問一句：「那個榛果咖啡，現在還喝得到嗎？」",
-    ],
+    body: ["後來我們開了咖啡廳「法市咖啡」。約二十年前，店裡賣起當年風靡一時的榛果咖啡。"],
   },
   {
     label: "現在",
-    title: "兒子接手，新一代的買咖啡",
-    body: [
-      "這幾年，咖啡又熱了起來。手沖、義式，各種沖煮方式都有人研究；咖啡店越開越多，點餐也越來越快——掃個碼、按幾下，飲料就來了。",
-      "兒子決定回來接手，在中壢中央東路、離火車站走路幾分鐘的地方重新開店，取了一個最直白的名字：買咖啡。想喝咖啡，就來買咖啡。",
-      "有人習慣掃碼，有人喜歡直接跟店員點餐。我們還是跟以前一樣，喜歡和你聊聊今天想喝什麼。",
-    ],
+    title: "中央東路 52 號的買咖啡",
+    body: [`現在的店叫買咖啡 MyCoffee，在${site.address.display}，${site.access.walk}，${site.access.landmark}。`],
   },
-  {
-    label: "在中壢的一天",
-    title: "早上趕路，下午坐坐，傍晚聚聚",
-    body: [
-      "早上八點，車站那頭的人潮還在往外湧，有人進門點一份早餐、一杯美式，拿了就去趕車；也有人不急，坐下來把咖啡喝完才出門。",
-      "午後的店裡比較安靜。有人攤開書，有人打開筆電，有人只是靜靜發呆。續一杯，或什麼都不做，都可以。",
-      "到了傍晚，包廂裡可能是一場家庭聚會，也可能是幾個同事在對著電視討論簡報。人多一點的熱鬧，和一個人的安靜，在這裡都放得下。",
-    ],
-  },
-  {
-    label: "我們的咖啡",
-    title: "不必懂咖啡，說說你喜歡的味道就好",
-    body: [
-      "我們的豆子有明亮的、有濃郁的：淺焙的帶著柑橘、莓果或花香，像早晨剛醒的空氣；深一點的有可可、堅果和焦糖，像下午那塊剛好的甜點。",
-      "你不用記住產區和處理法。告訴店員你想要清爽一點還是厚實一點、要不要加奶，我們幫你挑。喜歡的話，再帶一包豆子或濾掛回家，讓那個味道多陪你幾天。",
-    ],
-  },
-]
-
-const promises = [
-  { title: "怎麼點餐，由你決定", body: `${site.ordering}不知道怎麼選？跟店員聊聊你喜歡的味道就好。` },
-  { title: "座位大，坐得住", body: "座位和走道都留得寬一點。一個人停一下、和朋友坐一會，都不擁擠。" },
-  { title: "15 人包廂，可聚會也可開會", body: "包廂可容納 15 人並提供電視，家庭聚會、朋友聚餐、小型會議或簡報都適合。歡迎來電或用 LINE 詢問預約。" },
 ]
 
 const structuredData = pageGraph("AboutPage", "/story", title, description)
@@ -90,9 +49,9 @@ export default function StoryPage() {
       <main id="main-content">
         <section className="story-hero page-shell" aria-labelledby="story-title">
           <p className="section-label">品牌故事</p>
-          <h1 id="story-title">從一間便利商店，<br />到一杯有人陪你聊的咖啡。</h1>
+          <h1 id="story-title">從迪麥便利商店，<br />到中壢的買咖啡。</h1>
           <p className="story-lead">
-            迪麥便利商店、法市咖啡，到今天的買咖啡 MyCoffee。店名換了幾次，咖啡也越來越講究，我們想留下的始終是同一件事：人跟人之間，那幾句面對面的聊天。
+            迪麥便利商店、法市咖啡，到今天的買咖啡 MyCoffee。店名換過兩次，都是同一家人的店。
           </p>
         </section>
 
@@ -117,19 +76,6 @@ export default function StoryPage() {
             </li>
           ))}
         </ol>
-
-        <section className="story-promises page-shell" aria-labelledby="promises-title">
-          <p className="section-label">我們堅持的事</p>
-          <h2 id="promises-title">咖啡變快了，我們想慢一點。</h2>
-          <ul>
-            {promises.map((p) => (
-              <li key={p.title}>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <section className="visit page-shell" aria-labelledby="visit-title">
           <div>

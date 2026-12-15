@@ -8,7 +8,7 @@ import { pageGraph, site } from "@/config/site"
 import "../home.css"
 
 const title = "中壢火車站附近平日早餐 49 元起｜買咖啡 MyCoffee"
-const description = `${site.access.walk}。店內早餐供應時間為${site.breakfast}。LINE 預訂最早 08:10 到店取餐，收到店家確認後訂單才成立。`
+const description = `${site.access.walk}的平日早餐：${site.breakfast}。用 LINE 預訂最早 08:10 取餐，按下傳送後，等店家回覆確認才算訂好。`
 
 export const metadata: Metadata = {
   title,
@@ -21,19 +21,19 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "早餐換拿鐵或加奶油乳酪，怎麼算？",
-    a: "早餐基本組合 49 元，飲料換成拿鐵加 20 元，原味貝果加奶油乳酪也加 20 元。兩項都選就加 40 元。",
+    a: "基本組合 49 元。飲料換拿鐵加 20 元，原味貝果加奶油乳酪加 20 元，兩項都加共 89 元。",
   },
   {
     q: "早上 08:00 可以取預訂的早餐嗎？",
-    a: "平日週二到週五，店內早餐從 08:00 開始供應。LINE 預訂的取餐時間最早是 08:10。",
+    a: "預訂的早餐最早 08:10 取餐。週二到週五 08:00 起，可以直接在店裡點早餐。",
   },
   {
     q: "選好餐點，打開 LINE 就訂好了嗎？",
-    a: "還差一步。請在 LINE 裡核對餐點、份數和取餐時間，再按「傳送」。收到店家確認後，訂單才成立。",
+    a: "還沒。請在 LINE 核對餐點、份數和取餐時間，按下「傳送」，等店家回覆確認，才算訂好。",
   },
   {
     q: "沒有預訂，可以到店再選嗎？",
-    a: `可以，早餐時段到店再點就好。${site.ordering}`,
+    a: `可以，平日 08:00–11:00 到店點就好。${site.ordering}`,
   },
   {
     q: "週末也有早餐自由配嗎？",
@@ -66,7 +66,7 @@ export default function BreakfastPage() {
               <ExternalLink className="action action--primary" href={site.links.breakfast}>預訂早餐</ExternalLink>
               <ExternalLink className="action action--secondary" href={site.links.menu}>查看最新菜單</ExternalLink>
             </div>
-            <p className="shop-note">開啟 LINE 後，請再按「傳送」。收到店家確認後，訂單才成立。</p>
+            <p className="shop-note">開啟 LINE 後記得按「傳送」，等店家回覆確認，才算訂好。</p>
             <p className="menu-platform-note">iCHEF 公開頁供瀏覽菜單；訂購／付款依門市或該官方頁公告為準。</p>
           </div>
           <figure className="hero-image image-frame">
