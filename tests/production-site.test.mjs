@@ -137,6 +137,8 @@ test("the homepage exposes the approved visit-decision surface", async () => {
   assert.match(html, /桃園市中壢區中央東路 52 號/)
   assert.match(html, />查看最新菜單</)
   assert.match(html, />導航到店</)
+  assert(hrefs.has("/meeting"))
+  assert(hrefs.has("/breakfast"))
   assert(hrefs.has(expectedLinks.menu))
   assert(hrefs.has(expectedLinks.reserve))
   assert(hrefs.has(expectedLinks.maps))
@@ -217,6 +219,8 @@ test("llms.txt gives AI assistants the core brand facts", async () => {
   assert.doesNotMatch(text, exclusiveOrdering)
   assert.doesNotMatch(text, /外送請洽門市/)
   assert(text.includes(expectedLinks.menu))
+  assert(text.includes("https://mycoffeetaiwan.com/meeting"))
+  assert(text.includes("https://mycoffeetaiwan.com/breakfast"))
 })
 
 test("retired routes no longer expose the old experience", async () => {
@@ -268,6 +272,8 @@ test("robots and sitemap expose the public pages", async () => {
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/links<\/loc>/)
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/visit<\/loc>/)
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/coffee<\/loc>/)
+  assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/meeting<\/loc>/)
+  assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/breakfast<\/loc>/)
   assert.match(sitemap, /<lastmod>/)
   assert.doesNotMatch(sitemap, /bean-match|prototype/)
 })
@@ -276,7 +282,7 @@ test("every public page has its own title, description and canonical", async () 
   const titles = new Set()
   const descriptions = new Set()
 
-  for (const path of ["/", "/story", "/visit", "/coffee", "/links"]) {
+  for (const path of ["/", "/story", "/visit", "/coffee", "/links", "/meeting", "/breakfast"]) {
     const response = await fetch(`${origin}${path}`)
     const html = await response.text()
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1]
@@ -303,6 +309,25 @@ test("the visit guide answers how to get there and how long to stay", async () =
   assert.match(html, /國光客運中壢總站旁/)
   assert.match(html, /"@type":"FAQPage"/)
   assert.match(html, /08:00–11:00/)
+  assert.match(html, /插座/)
+  assert.match(html, /不限時/)
+  assert.match(html, /無低消/)
+})
+
+test("group enquiries and breakfast pickups lead to the right channels", async () => {
+  const meeting = await (await fetch(`${origin}/meeting`)).text()
+  const breakfast = await (await fetch(`${origin}/breakfast`)).text()
+  const main = (html) => html.match(/<main\b[^>]*>(.*?)<\/main>/s)[1]
+  const roomLinks = hrefsFrom(main(meeting))
+  assert(roomLinks.has("tel:+886-3-422-6209"))
+  assert(roomLinks.has("https://line.me/R/ti/p/@925tnupb"))
+  assert(!hrefsFrom(meeting).has(expectedLinks.reserve))
+  assert.match(main(meeting), /15 人/)
+  assert.match(main(meeting), /電視/)
+  assert.match(main(breakfast), /08:00–11:00/)
+  assert.match(main(breakfast), /08:10/)
+  assert.match(main(breakfast), /49 元起/)
+  assert(hrefsFrom(main(breakfast)).has("https://mai-coffee-breakfast.blackbean4096.chatgpt.site/"))
 })
 
 test("the coffee page lists beans, drip bags and the holiday gift box", async () => {

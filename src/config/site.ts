@@ -124,6 +124,7 @@ export const cafeSchema = {
     { "@type": "LocationFeatureSpecification", name: "15 人包廂", value: true },
     { "@type": "LocationFeatureSpecification", name: "包廂電視（可作會議室）", value: true },
     { "@type": "LocationFeatureSpecification", name: "寬敞座位", value: true },
+    { "@type": "LocationFeatureSpecification", name: "插座座位", value: true },
     { "@type": "LocationFeatureSpecification", name: "店員面對面點餐", value: true },
     { "@type": "LocationFeatureSpecification", name: "掃碼點餐", value: true },
   ],

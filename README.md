@@ -9,6 +9,8 @@ https://mycoffeetaiwan.com — Next.js 16（App Router），部署在 Vercel。
 | `/` | 首頁：來店資訊、品牌故事摘要、空間與 15 人包廂、常見問題（FAQPage 結構化資料） |
 | `/story` | 完整品牌故事（AboutPage） |
 | `/visit` | 交通與來店指南：車站距離、營業時間、早餐時段、座位與包廂、來店 FAQ |
+| `/meeting` | 15 人包廂與會議空間：設備、電話與 LINE 詢問方式 |
+| `/breakfast` | 平日早餐：供應時間、搭配與預訂取餐 |
 | `/coffee` | 咖啡豆、濾掛與季節禮盒（禮盒段落過季要改） |
 | `/links` | 社群自介用連結頁：LINE、iCHEF 點餐/訂位、導航、電話、IG/FB/Threads |
 | `/llms.txt` | 給 AI 助理與 AI 搜尋的品牌事實摘要（[llms.txt](https://llmstxt.org)） |
@@ -24,7 +26,9 @@ https://mycoffeetaiwan.com — Next.js 16（App Router），部署在 Vercel。
 
 在 Vercel 建置前設定本站專用的 `NEXT_PUBLIC_GA_MEASUREMENT_ID`（`G-` 加 10 碼大寫英數），並關閉 GA4 網頁串流的「加強型評估」，避免瀏覽器記錄變更重複計數。移除變數後重新建置即可停用。
 
-只統計上列五個公開網頁。每次開啟網站先向本站確認地區，拒絕或無法確認時不載入 Google Analytics。適用地區、Cookie 與退出方式見各頁頁尾「網站分析與 Cookie 隱私說明」。
+只統計上列七個公開網頁的瀏覽與導流點擊。點擊不代表已到店、訂位或成交。每次開啟網站先向本站確認地區，拒絕或無法確認時不載入 Google Analytics。適用地區、Cookie 與退出方式見各頁頁尾「網站分析與 Cookie 隱私說明」。
+
+在 GA4「報表 → 互動 → 事件」按事件名稱查次數：導航 `directions_click`、蝦皮 `shop_click`、LINE `line_click`、電話 `phone_click`、一般訂位 `reservation_click`、菜單 `menu_click`、早餐預訂 `breakfast_order_click`、外送 `delivery_click`。要在探索報表分辨來源頁與外送平台，可將 `source_page`（站內路徑）和 `destination`（固定目的代號）註冊為事件範圍自訂維度。
 
 ## 開發
 
