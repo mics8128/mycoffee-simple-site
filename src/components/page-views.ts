@@ -1,6 +1,8 @@
+import type { site } from "@/config/site"
+
 type GoogleTag = (...args: unknown[]) => void
 
-const publicPages = ["/", "/coffee", "/visit", "/story", "/links"]
+const publicPages = ["/", "/coffee", "/visit", "/story", "/links", "/meeting", "/breakfast"]
 
 async function regionAllowsAnalytics() {
   try {
@@ -62,8 +64,34 @@ function loadTag(id: string) {
   return gtag
 }
 
+function trackClicks(gtag: GoogleTag, disable: string, { links, telephone }: typeof site) {
+  const actions = new Map<string, [string, string]>([
+    [links.maps, ["directions_click", "google_maps"]],
+    [links.dripShop, ["shop_click", "shopee"]],
+    [links.line, ["line_click", "line"]],
+    [`tel:${telephone}`, ["phone_click", "phone"]],
+    [links.reserve, ["reservation_click", "ichef_reserve"]],
+    [links.menu, ["menu_click", "ichef_menu"]],
+    [links.breakfast, ["breakfast_order_click", "breakfast"]],
+    [links.ubereats, ["delivery_click", "ubereats"]],
+    [links.foodpanda, ["delivery_click", "foodpanda"]],
+  ])
+
+  // Native click covers Enter as well as pointer activation. Bind once with the tag.
+  window.addEventListener("click", (event) => {
+    const path = location.pathname
+    if (event.defaultPrevented || !publicPages.includes(path) || Reflect.get(window, disable)) return
+    if (!(event.target instanceof Element)) return
+    const href = event.target.closest("a[href]")?.getAttribute("href")
+    const action = href && actions.get(href)
+    if (!action) return
+    const [name, destination] = action
+    gtag("event", name, { destination, source_page: path, page_location: location.origin + path })
+  }, { passive: true })
+}
+
 // One gate and one tag per document, including rapid navigations before load.
-export function createPageTracker(id: string | undefined) {
+export function createPageTracker(id: string | undefined, config: typeof site) {
   let gtag: GoogleTag | undefined
   let ready: Promise<boolean> | undefined
   let previous: string | undefined
@@ -96,6 +124,7 @@ export function createPageTracker(id: string | undefined) {
       })
       gtag("js", new Date())
       gtag("config", id, { send_page_view: false })
+      trackClicks(gtag, disable, config)
     } else {
       gtag("set", fields)
     }

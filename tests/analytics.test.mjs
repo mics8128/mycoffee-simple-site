@@ -4,6 +4,7 @@ import { setTimeout as delay } from "node:timers/promises"
 
 import { GET } from "../src/app/api/analytics/region/route.ts"
 import { createPageTracker } from "../src/components/page-views.ts"
+import { site } from "../src/config/site.ts"
 
 const id = "G-LOCALTEST0"
 const origin = "https://example.test"
@@ -31,6 +32,17 @@ test("only trusted, assigned countries outside the exclusion list qualify", asyn
 })
 
 function browser(t, fetchRegion) {
+  globalThis.Element = class {
+    constructor(href, parent) {
+      this.href = href
+      this.parent = parent
+    }
+    closest(selector) {
+      if (selector !== "a[href]") return null
+      return this.href ? this : this.parent?.closest(selector) ?? null
+    }
+    getAttribute(name) { return name === "href" ? this.href : null }
+  }
   const scripts = []
   globalThis.window = new EventTarget()
   globalThis.location = new URL(`${origin}/?secret=1#secret`)
@@ -43,6 +55,7 @@ function browser(t, fetchRegion) {
   }
   t.mock.method(globalThis, "fetch", fetchRegion)
   t.after(() => {
+    delete globalThis.Element
     delete globalThis.window
     delete globalThis.location
     delete globalThis.document
@@ -50,12 +63,27 @@ function browser(t, fetchRegion) {
   return scripts
 }
 
+function click(href, { nested = false, keyboard = false, canceled = false } = {}) {
+  const link = new Element(href)
+  const target = nested ? new Element(null, new Element(null, link)) : link
+  if (keyboard) {
+    const enter = new Event("keydown")
+    Object.defineProperties(enter, { target: { value: target }, key: { value: "Enter" } })
+    window.dispatchEvent(enter)
+  }
+  const event = new Event("click", { cancelable: true })
+  Object.defineProperties(event, { target: { value: target }, detail: { value: keyboard ? 0 : 1 } })
+  if (canceled) event.preventDefault()
+  assert.equal(window.dispatchEvent(event), !canceled)
+}
+
 test("invalid IDs and non-public pages never even request a decision", async (t) => {
   browser(t, () => Response.json({ analytics: true }))
   for (const value of [undefined, "", "G-1", "G-localtest0", "G-LOCALTEST0&x=1", "GT-LOCALTEST0"]) {
-    await createPageTracker(value)("/")
+    await createPageTracker(value, site)("/")
   }
-  await createPageTracker(id)("/404/secret")
+  await createPageTracker(id, site)("/404/secret")
+  click(site.links.maps)
   assert.equal(fetch.mock.callCount(), 0)
   assert.equal(window.dataLayer, undefined)
 })
@@ -70,9 +98,10 @@ test("refusal, non-boolean approval, HTTP/network/JSON errors stay off across na
         if (!response) throw new TypeError("Offline")
         return response
       })
-      const track = createPageTracker(id)
+      const track = createPageTracker(id, site)
       await track("/")
       await track("/coffee")
+      click(site.links.line)
       assert.equal(fetch.mock.callCount(), 1)
       assert.equal(scripts.length, 0)
       assert.equal(window.dataLayer, undefined)
@@ -86,7 +115,7 @@ test("the three-second deadline covers a stalled response body", async (t) => {
     json: () => delay(4000, { analytics: true }, { signal }),
   }))
   const timeout = t.mock.method(AbortSignal, "timeout")
-  await createPageTracker(id)("/")
+  await createPageTracker(id, site)("/")
   assert.equal(timeout.mock.calls[0].arguments[0], 3000)
   assert.equal(scripts.length, 0)
   assert.equal(window.dataLayer, undefined)
@@ -96,7 +125,7 @@ test("waits for approval and load; sends one clean view per public navigation", 
   const decision = Promise.withResolvers()
   const scripts = browser(t, () => decision.promise)
   document.readyState = "interactive"
-  const track = createPageTracker(id)
+  const track = createPageTracker(id, site)
   const home = track("/")
   await track("/")
   const coffee = track("/coffee")
@@ -109,9 +138,11 @@ test("waits for approval and load; sends one clean view per public navigation", 
   assert.equal(options.referrerPolicy, "no-referrer")
   assert.equal(options.cache, "no-store")
   assert.equal(window.gtag, undefined)
+  click(site.links.maps)
   decision.resolve(Response.json({ analytics: true }))
   await delay(0)
   assert.equal(scripts.length, 0)
+  click(site.links.menu)
   window.dispatchEvent(new Event("load"))
   await Promise.all([home, coffee])
   for (const path of ["/coffee", "/visit", "/story", "/links", "/"]) await track(path)
@@ -154,7 +185,7 @@ test("waits for approval and load; sends one clean view per public navigation", 
 
 test("a late approval cannot load the tag on a 404 or expose its path as referrer", async (t) => {
   const scripts = browser(t, () => Response.json({ analytics: true }))
-  const track = createPageTracker(id)
+  const track = createPageTracker(id, site)
   const pending = track("/")
   location.pathname = "/private/secret"
   await track(location.pathname)
@@ -169,7 +200,7 @@ test("an existing opt-out prevents both the region lookup and Google tag", async
   const scripts = browser(t, () => Response.json({ analytics: true }))
   const key = `ga-disable-${id}`
   Object.defineProperty(window, key, { value: true })
-  const track = createPageTracker(id)
+  const track = createPageTracker(id, site)
   await track("/")
   await track("/private")
   await track("/links")
@@ -181,14 +212,79 @@ test("an existing opt-out prevents both the region lookup and Google tag", async
 test("a visitor opting out while on a private path stays opted out after returning", async (t) => {
   browser(t, () => Response.json({ analytics: true }))
   const key = `ga-disable-${id}`
-  const track = createPageTracker(id)
+  const track = createPageTracker(id, site)
   await track("/")
   location.pathname = "/private"
   assert.equal(window[key], true)
   await track(location.pathname)
   window[key] = true
   location.pathname = "/coffee"
+  click(site.links.reserve)
   await track(location.pathname)
   assert.equal(window[key], true)
   assert.equal(window.dataLayer.filter(entry => entry[0] === "event").length, 1)
+})
+
+test("one view and one native activation per navigation, including nested links and Enter", async (t) => {
+  const scripts = browser(t, () => Response.json({ analytics: true }))
+  const track = createPageTracker(id, site)
+  const { links, telephone } = site
+  const expected = []
+  for (const [path, href, name, destination] of [
+    ["/meeting", links.line, "line_click", "line"],
+    ["/breakfast", links.breakfast, "breakfast_order_click", "breakfast"],
+    ["/", links.maps, "directions_click", "google_maps"],
+    ["/coffee", links.dripShop, "shop_click", "shopee"],
+    ["/visit", `tel:${telephone}`, "phone_click", "phone"],
+    ["/links", links.reserve, "reservation_click", "ichef_reserve"],
+    ["/story", links.menu, "menu_click", "ichef_menu"],
+    ["/breakfast", links.ubereats, "delivery_click", "ubereats"],
+    ["/meeting", links.foodpanda, "delivery_click", "foodpanda"],
+  ]) {
+    location.pathname = path
+    await track(path)
+    await track(path)
+    click(href, { nested: path === "/links", keyboard: path === "/meeting" })
+    expected.push(["page_view", `${origin}${path}`], [name, { destination, source_page: path, page_location: origin + path }])
+  }
+  assert.equal(scripts.length, 1)
+  const events = window.dataLayer.filter(entry => entry[0] === "event")
+  assert.deepEqual(events.map(([, name, fields]) => [name, name === "page_view" ? fields.page_location : fields]), expected)
+  assert.doesNotMatch(JSON.stringify(window.dataLayer), /secret|tel:|cid=|422-6209/)
+})
+
+test("unlisted, canceled, private and opted-out activations never reach GA", async (t) => {
+  browser(t, () => Response.json({ analytics: true }))
+  const track = createPageTracker(id, site)
+  await track("/")
+  const before = window.dataLayer.length
+  for (const href of [null, "/breakfast", site.links.instagram, site.links.analyticsOptOut,
+    `${site.links.menu}?secret=1`, "tel:+123456789", "https://unknown.test/"]) click(href)
+  click(site.links.maps, { canceled: true })
+  location.pathname = "/meeting/secret"
+  click(site.links.line)
+  await track(location.pathname)
+  click(site.links.line)
+  window[`ga-disable-${id}`] = true
+  location.pathname = "/breakfast"
+  await track(location.pathname)
+  click(site.links.breakfast)
+  assert.equal(window.dataLayer.length, before)
+})
+
+test("each document keeps its own host and deduplicates repeated pathname effects", async (t) => {
+  for (const host of [origin, "https://www.example.test"]) {
+    await t.test(host, async (t) => {
+      browser(t, () => Response.json({ analytics: true }))
+      globalThis.location = new URL(`${host}/breakfast?secret=1#secret`)
+      const track = createPageTracker(id, site)
+      await Promise.all([track("/breakfast"), track("/breakfast")])
+      click(site.links.breakfast, { nested: true, keyboard: true })
+      const events = window.dataLayer.filter(entry => entry[0] === "event")
+      assert.deepEqual(events.map(([, name, fields]) => [name, fields.page_location]), [
+        ["page_view", `${host}/breakfast`],
+        ["breakfast_order_click", `${host}/breakfast`],
+      ])
+    })
+  }
 })
