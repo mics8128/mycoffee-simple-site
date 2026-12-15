@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 
-import { AnalyticsNotice } from "@/components/site-chrome"
 import { hoursRows, site } from "@/config/site"
 
 import "./links.css"
@@ -169,8 +168,11 @@ export default function LinksPage() {
             <Link href="/breakfast">平日早餐</Link>
             <Link href="/meeting">15 人包廂洽詢</Link>
           </nav>
-          <Link href="/">mycoffeetaiwan.com</Link>
-          <AnalyticsNotice />
+          <nav aria-label="網站資訊">
+            <Link href="/">mycoffeetaiwan.com</Link>
+            {/* Plain <a>: a full page load keeps the privacy page out of any document that already loaded GA. */}
+            <a href="/privacy">隱私權說明</a>
+          </nav>
         </footer>
       </div>
     </main>

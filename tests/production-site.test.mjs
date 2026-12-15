@@ -143,8 +143,6 @@ test("the homepage exposes the approved visit-decision surface", async () => {
   assert(hrefs.has(expectedLinks.menu))
   assert(hrefs.has(expectedLinks.reserve))
   assert(hrefs.has(expectedLinks.maps))
-  assert(hrefs.has(expectedLinks.instagram))
-  assert(hrefs.has(expectedLinks.facebook))
   assert(hrefs.has("tel:+886-3-422-6209"))
   assert.doesNotMatch(html, /AI 選豆|30 秒開始|\/bean-match/)
 })
@@ -251,9 +249,43 @@ test("the links page exposes LINE, ordering, reservation, and social profiles", 
     expectedLinks.facebook,
     "https://www.threads.com/@mycoffeetaiwan",
     "tel:+886-3-422-6209",
+    "/privacy",
   ]) {
     assert(hrefs.has(href), href)
   }
+  assert(!hrefs.has("/links"))
+})
+
+test("the shared footer keeps three contact actions and two quiet links", async () => {
+  const line = "https://line.me/R/ti/p/@925tnupb"
+  for (const path of ["/", "/story", "/visit", "/coffee", "/meeting", "/breakfast", "/privacy"]) {
+    const html = await (await fetch(`${origin}${path}`)).text()
+    const footer = html.match(/<footer class="site-footer">(.*?)<\/footer>/s)?.[1]
+    const actions = footer?.match(/<nav class="footer-actions"[^>]*>(.*?)<\/nav>/s)?.[1]
+    const more = footer?.match(/<nav class="footer-more"[^>]*>(.*?)<\/nav>/s)?.[1]
+    assert.ok(actions && more, path)
+    assert.match(footer, /中壢區中央東路 52 號/, path)
+    assert.match(actions, />打電話 03 422 6209</, path)
+    assert.deepEqual([...hrefsFrom(actions)], ["tel:+886-3-422-6209", line, ...(path === "/meeting" ? [] : [expectedLinks.reserve])], path)
+    assert.deepEqual([...hrefsFrom(more)], path === "/privacy" ? ["/links"] : ["/links", "/privacy"], path)
+    assert.deepEqual([...hrefsFrom(footer)], [...hrefsFrom(actions), ...hrefsFrom(more)], path)
+  }
+})
+
+test("the privacy page explains analytics without being indexed or linking to itself", async () => {
+  const response = await fetch(`${origin}/privacy`)
+  const html = await response.text()
+  const hrefs = hrefsFrom(html)
+
+  assert.equal(response.status, 200)
+  assert.match(html, /<link rel="canonical" href="https:\/\/mycoffeetaiwan\.com\/privacy"/)
+  assert.match(html, /<meta name="robots" content="noindex, follow"/)
+  assert.match(html, /<h1 id="privacy-title">隱私權說明<\/h1>/)
+  assert.match(html, /冰島、挪威、列支敦斯登、英國、瑞士/)
+  assert.match(html, /_ga 開頭的 Cookie/)
+  assert(hrefs.has("https://tools.google.com/dlpage/gaoptout?hl=zh-TW"))
+  assert(!hrefs.has("/privacy"))
+  assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/)
 })
 
 test("robots and sitemap expose the public pages", async () => {
@@ -276,7 +308,7 @@ test("robots and sitemap expose the public pages", async () => {
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/meeting<\/loc>/)
   assert.match(sitemap, /<loc>https:\/\/mycoffeetaiwan\.com\/breakfast<\/loc>/)
   assert.match(sitemap, /<lastmod>/)
-  assert.doesNotMatch(sitemap, /bean-match|prototype/)
+  assert.doesNotMatch(sitemap, /bean-match|prototype|privacy/)
 })
 
 test("every public page has its own title, description and canonical", async () => {
@@ -291,8 +323,7 @@ test("every public page has its own title, description and canonical", async () 
 
     assert.equal(response.status, 200, path)
     assert(title && !titles.has(title), `${path} title: ${title}`)
-    assert.match(html, /<summary>網站分析與 Cookie 隱私說明<\/summary>/, path)
-    assert.match(html, /https:\/\/tools\.google\.com\/dlpage\/gaoptout/, path)
+    assert(hrefsFrom(html).has("/privacy"), path)
     assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/, path)
     assert(description && !descriptions.has(description), `${path} description`)
     assert.doesNotMatch(html, exclusiveOrdering, path)

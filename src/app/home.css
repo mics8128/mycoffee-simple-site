@@ -513,10 +513,10 @@
 
 .site-footer-inner {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: clamp(1.5rem, 5vw, 4.5rem);
-  align-items: end;
-  padding-block: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: 1fr auto;
+  gap: 1rem 2rem;
+  align-items: center;
+  padding-block: 1.75rem 0.5rem;
 }
 
 .footer-name {
@@ -525,30 +525,88 @@
 }
 
 .site-footer address {
-  margin-top: 0.35rem;
+  margin-top: 0.2rem;
   color: #c7c0b7;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-style: normal;
-  line-height: 1.65;
 }
 
-.site-footer nav {
+.footer-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem 1.1rem;
-  justify-content: flex-end;
-  font-size: 0.8rem;
-  font-weight: 750;
+  gap: 0.5rem;
 }
 
-.site-footer nav a {
+.footer-actions a {
+  display: inline-flex;
+  flex: 1 1 auto;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1rem;
+  border: 1px solid rgba(244, 240, 232, 0.4);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-actions a:hover {
+  border-color: var(--cream-yellow);
+  color: var(--cream-yellow);
+}
+
+.footer-more {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 1.25rem;
+  border-top: 1px solid rgba(244, 240, 232, 0.14);
+  color: #c7c0b7;
+  font-size: 0.8rem;
+}
+
+.footer-more a {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
 }
 
-.site-footer nav a:hover {
+.footer-more a:hover {
   color: var(--cream-yellow);
+}
+
+.privacy-body {
+  display: grid;
+  gap: clamp(2rem, 4vw, 2.75rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.privacy-body section {
+  max-width: 44rem;
+}
+
+.counter-home .privacy-body h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.privacy-body :where(p, ul) {
+  margin: 0.85rem 0 0;
+  color: #504740;
+  line-height: 1.85;
+}
+
+.privacy-body ul {
+  padding-left: 1.25rem;
+}
+
+.privacy-body li + li {
+  margin-top: 0.4rem;
+}
+
+.privacy-body .privacy-updated {
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .scene-note {
@@ -801,12 +859,7 @@
 
   .site-footer-inner {
     grid-template-columns: 1fr;
-    align-items: start;
-    gap: 1rem;
-  }
-
-  .site-footer nav {
-    justify-content: flex-start;
+    gap: 0.85rem;
   }
 }
 

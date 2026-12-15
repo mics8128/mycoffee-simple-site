@@ -288,3 +288,23 @@ test("each document keeps its own host and deduplicates repeated pathname effect
     })
   }
 })
+
+test("the privacy page sends no view or click, even when a soft navigation reaches it after GA loaded", async (t) => {
+  const scripts = browser(t, () => Response.json({ analytics: true }))
+  const track = createPageTracker(id, site)
+  await track("/")
+  click("/privacy")
+  location.pathname = "/privacy"
+  await track(location.pathname)
+  assert.equal(window[`ga-disable-${id}`], true)
+  for (const href of [site.links.line, site.links.reserve, `tel:${site.telephone}`]) click(href)
+  location.pathname = "/links"
+  await track(location.pathname)
+  assert.equal(scripts.length, 1)
+  const events = window.dataLayer.filter(entry => entry[0] === "event")
+  assert.deepEqual(events.map(([, name, fields]) => [name, fields.page_location, fields.page_referrer]), [
+    ["page_view", `${origin}/`, "https://source.test/path"],
+    ["page_view", `${origin}/links`, ""],
+  ])
+  assert.doesNotMatch(JSON.stringify(window.dataLayer), /privacy/)
+})
