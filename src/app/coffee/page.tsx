@@ -88,7 +88,7 @@ export default function CoffeePage() {
             </p>
             <div className="drip-shop">
               <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
-              <p className="shop-note">{site.dripShopNote}</p>
+              <p className="shop-note">{site.dripShopNote.join("")}</p>
             </div>
           </div>
         </section>

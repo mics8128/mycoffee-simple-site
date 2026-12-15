@@ -203,7 +203,7 @@ function VisitActions() {
         <ExternalLink className="action action--primary" href={site.links.maps}>導航到店</ExternalLink>
         <ExternalLink className="action action--secondary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
       </div>
-      <p className="shop-note"><span>蝦皮濾掛 10 入・藝妓或百韻，</span><span>和店內節慶組合不同。</span></p>
+      <p className="shop-note">{site.dripShopNote.map((phrase) => <span key={phrase}>{phrase}</span>)}</p>
     </>
   )
 }

@@ -54,7 +54,7 @@ export const site = {
   },
   breakfast: "平日（週二～五）08:00–11:00，一杯飲料＋甜甜圈或貝果，49 元起自由配",
   delivery: "外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。",
-  dripShopNote: "蝦皮 10 入：藝妓或百韻，與門市節慶組合不同。",
+  dripShopNote: ["蝦皮濾掛 10 入・藝妓或百韻，", "和店內節慶組合不同。"],
   links: {
     menu: "https://shop.ichefpos.com/store/139TPDhT/ordering",
     analyticsOptOut: "https://tools.google.com/dlpage/gaoptout?hl=zh-TW",

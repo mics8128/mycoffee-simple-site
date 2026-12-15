@@ -86,7 +86,7 @@ function Icon({ name }: { name: keyof typeof icons }) {
 
 const actions = [
   { icon: "maps", label: "導航到店", note: site.address.display, href: site.links.maps, tone: "accent" },
-  { icon: "drip", label: "線上買濾掛", note: site.dripShopNote, href: site.links.dripShop },
+  { icon: "drip", label: "線上買濾掛", note: site.dripShopNote.join(""), href: site.links.dripShop },
   { icon: "line", label: "加入 LINE 好友", note: "直接傳訊息問我們", href: site.links.line, tone: "line" },
   { icon: "breakfast", label: "快速早餐訂購", note: "49 元早餐自由配，LINE 預訂取餐", href: site.links.breakfast, tone: "morning" },
   { icon: "order", label: "線上點餐", note: "iCHEF 最新菜單", href: site.links.menu },

@@ -237,7 +237,7 @@ test("the links page exposes LINE, ordering, reservation, and social profiles", 
   const response = await fetch(`${origin}/links`)
   const html = await response.text()
   const hrefs = hrefsFrom(html)
-  assert.match(html, /蝦皮 10 入：藝妓或百韻，與門市節慶組合不同/)
+  assert.match(html, /蝦皮濾掛 10 入・藝妓或百韻，和店內節慶組合不同/)
 
   assert.equal(response.status, 200)
   for (const href of [
@@ -338,7 +338,7 @@ test("the coffee page lists beans, drip bags and the holiday gift box", async ()
   assert.match(html, /濾掛/)
   const drip = html.match(/<section [^>]*aria-labelledby="drip-title"[^>]*>(.*?)<\/section>/s)?.[1]
   assert.ok(drip && hrefsFrom(drip).has(expectedLinks.dripShop))
-  assert.match(drip, /蝦皮 10 入：藝妓或百韻，與門市節慶組合不同/)
+  assert.match(drip, /蝦皮濾掛 10 入・藝妓或百韻，和店內節慶組合不同/)
   assert.match(html, /聖誕禮盒/)
   assert.doesNotMatch(html, /AI 生成情境示意/)
 })
