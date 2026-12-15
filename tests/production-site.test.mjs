@@ -203,6 +203,7 @@ test("the story page tells the brand lineage and labels generated scenes", async
   const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)[1]
   assert.match(main, /中央東路 52 號/)
   assert.doesNotMatch(main, /休息|兒子|接手/)
+  assert.doesNotMatch(main, /不常見|全台|首批/)
   assert.equal(html.match(/<figcaption[^>]*>AI 生成情境示意，非店內實景<\/figcaption>/g)?.length, 2)
 })
 
