@@ -50,9 +50,6 @@ export default function StoryPage() {
         <section className="story-hero page-shell" aria-labelledby="story-title">
           <p className="section-label">品牌故事</p>
           <h1 id="story-title">從迪麥便利商店，<br />到中壢的買咖啡。</h1>
-          <p className="story-lead">
-            迪麥便利商店、法市咖啡，到今天的買咖啡 MyCoffee。店名換過兩次，都是同一家人的店。
-          </p>
         </section>
 
         <div className="counter-fascia" aria-hidden="true">
@@ -87,8 +84,8 @@ export default function StoryPage() {
           </div>
           <div className="visit-actions-panel">
             <div className="visit-actions visit-actions--compact">
-              <ExternalLink className="action action--primary" href={site.links.line}>LINE 詢問包廂</ExternalLink>
-              <ExternalLink className="action action--secondary" href={site.links.maps}>導航到店</ExternalLink>
+              <ExternalLink className="action action--primary" href={site.links.maps}>導航到店</ExternalLink>
+              <ExternalLink className="action action--secondary" href={site.links.line}>LINE 詢問</ExternalLink>
             </div>
           </div>
         </section>

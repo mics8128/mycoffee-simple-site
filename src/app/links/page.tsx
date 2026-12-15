@@ -8,7 +8,7 @@ import { hoursRows, site } from "@/config/site"
 import "./links.css"
 
 const title = "買咖啡 MyCoffee 連結｜LINE、早餐預訂、菜單、訂位與導航"
-const description = "買咖啡 MyCoffee（中壢中央東路 52 號）常用連結：LINE 洽詢、平日早餐預訂（49 元起）、iCHEF 菜單與一般訂位、Google 地圖導航、蝦皮濾掛，以及 Instagram、Facebook、Threads。"
+const description = "買咖啡 MyCoffee（中壢中央東路 52 號）常用連結：LINE 洽詢、平日早餐預訂（49 元起）、iCHEF 菜單與外帶、一般訂位、Google 地圖導航、蝦皮濾掛，以及 Instagram、Facebook、Threads。"
 
 export const metadata: Metadata = {
   title,
@@ -89,7 +89,7 @@ const actions = [
   { icon: "drip", label: "線上買濾掛", note: site.dripShopNote.join(""), href: site.links.dripShop },
   { icon: "line", label: "加入 LINE 好友", note: "問包廂、訂禮盒，傳訊息給我們", href: site.links.line, tone: "line" },
   { icon: "breakfast", label: "預訂平日早餐", note: "49 元起，最早 08:10 取餐", href: site.links.breakfast, tone: "morning" },
-  { icon: "order", label: "查看最新菜單", note: "iCHEF 菜單與價格", href: site.links.menu },
+  { icon: "order", label: "看菜單與外帶", note: "品項與供應時間以 iCHEF 為準", href: site.links.menu },
   { icon: "reserve", label: "線上訂位", note: "一般座位；包廂請來電或 LINE", href: site.links.reserve },
   { icon: "phone", label: "打電話給我們", note: site.displayPhone, href: `tel:${site.telephone}` },
 ] as const
