@@ -1,0 +1,160 @@
+.store-calendar {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--line, rgba(23, 20, 17, 0.22));
+  color: var(--ink, #171411);
+}
+
+.store-calendar h2 {
+  margin: 0;
+}
+
+.store-calendar h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.sc-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.store-calendar .sc-status {
+  margin: 0;
+  font-weight: 800;
+}
+
+.sc-hours,
+.sc-empty,
+.sc-legend {
+  margin: 0.35rem 0 0;
+  color: var(--muted, #6c6259);
+  font-size: 0.88rem;
+}
+
+.sc-notices h3 {
+  margin-top: 1.4rem;
+}
+
+.sc-notices ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-notices li {
+  border-left: 0.25rem solid var(--counter-orange, #b84c20);
+  padding-left: 0.65rem;
+  font-weight: 700;
+}
+
+.sc-month {
+  min-width: 0;
+}
+
+.sc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.store-calendar button {
+  min-height: 2.75rem;
+  border: 1px solid var(--ink, #171411);
+  border-radius: 999px;
+  padding-inline: 0.9rem;
+  background: transparent;
+  color: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.store-calendar button:hover:not(:disabled) {
+  background: var(--ink, #171411);
+  color: var(--paper, #f4f0e8);
+}
+
+.store-calendar button:focus-visible {
+  outline: 3px solid var(--counter-orange, #b84c20);
+  outline-offset: 2px;
+}
+
+.store-calendar button:disabled {
+  border-color: var(--line, rgba(23, 20, 17, 0.22));
+  color: var(--muted, #6c6259);
+  cursor: default;
+}
+
+.store-calendar .sc-today-button {
+  margin-top: 0.5rem;
+}
+
+.sc-grid {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: separate;
+  border-spacing: 0.2rem;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.sc-grid th {
+  color: var(--muted, #6c6259);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.sc-grid abbr {
+  text-decoration: none;
+}
+
+.sc-grid td {
+  height: 3.4rem;
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.1rem;
+  background: #fffdf8;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-grid td[aria-hidden] {
+  background: transparent;
+}
+
+.sc-grid time {
+  display: block;
+  font-weight: 700;
+}
+
+.sc-tag {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.sc-closed--weekly {
+  color: var(--muted, #6c6259);
+  background: repeating-linear-gradient(135deg, #fffdf8 0 6px, #ece6da 6px 8px) !important;
+}
+
+.sc-closed--special {
+  color: var(--counter-orange, #b84c20);
+  box-shadow: inset 0 0 0 2px var(--counter-orange, #b84c20);
+}
+
+.sc-grid td[aria-current="date"] {
+  box-shadow: inset 0 0 0 3px var(--ink, #171411);
+}
+
+.sc-tag--today {
+  color: var(--ink, #171411);
+}
