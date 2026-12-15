@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 
 import { ExternalLink, JsonLd, SiteFooter, SiteHeader } from "@/components/site-chrome"
 import { hoursRows, pageGraph, site, visitFaqs } from "@/config/site"
 
 import "../home.css"
 
-const title = "交通與來店指南｜中壢火車站附近咖啡廳・買咖啡 MyCoffee"
-const description = `買咖啡 MyCoffee 在${site.address.display}，${site.access.walk}、${site.access.landmark}。營業時間、平日早餐時段、不限時與插座座位、15 人包廂預約，來之前一次看懂。`
+const title = "中壢車站附近咖啡廳｜交通、讀書與筆電座位｜買咖啡 MyCoffee"
+const description = `從${site.access.walk}，買咖啡 MyCoffee 就在${site.access.landmark}。想來讀書或用筆電？店裡有插座座位，目前不限時，假日或人多時以現場公告為準。查看營業時間、平日早餐與包廂洽詢方式。`
 
 export const metadata: Metadata = {
   title,
@@ -17,9 +18,12 @@ export const metadata: Metadata = {
 }
 
 const stay = [
-  { title: "不限時、無低消", body: "點一杯飲料就能慢慢坐。假日或人多時若有調整，以現場公告為準。" },
-  { title: "大桌面與插座", body: "看書、用筆電、跟朋友攤開資料討論都方便；想坐插座旁，進門跟店員說一聲。" },
-  { title: "15 人包廂", body: "附電視，可當會議室，也適合家庭與朋友聚會。日期與人數請來電或用 LINE 詢問。" },
+  { title: "一個人來讀書", body: "想把一章讀完再走？目前不限時、無低消。假日或人多時若有調整，以現場公告為準。" },
+  { title: "帶筆電寫報告", body: "桌面放得下筆電和筆記本。插座座位不保留，想充電的話，到店時先問店員哪裡有空位。" },
+  {
+    title: "約朋友聚會或開會",
+    body: <>店裡有一間附電視的包廂。來電或用 LINE 告訴我們日期、人數和餐飲需求，再確認時段與費用。詳見<Link href="/meeting">15 人包廂洽詢</Link>。</>,
+  },
 ]
 
 const structuredData = pageGraph("WebPage", "/visit", title, description, {
@@ -40,9 +44,9 @@ export default function VisitPage() {
       <main id="main-content">
         <section className="story-hero page-shell" aria-labelledby="visit-page-title">
           <p className="section-label">交通與來店指南</p>
-          <h1 id="visit-page-title">中壢火車站走 5 分鐘，<br />來買咖啡坐一下。</h1>
+          <h1 id="visit-page-title">中壢車站附近，<br />來買咖啡坐坐。</h1>
           <p className="story-lead">
-            {site.address.display}，{site.access.walk}，就在{site.access.landmark}。通勤前帶一杯、空堂坐一下、週末約朋友聚聚，都很順路。
+            從{site.access.walk}。我們在{site.address.display}，就在{site.access.landmark}。
           </p>
         </section>
 
@@ -61,9 +65,9 @@ export default function VisitPage() {
           </figure>
           <div className="space-copy">
             <p className="section-label">地址與營業時間</p>
-            <h2 id="access-title">這樣來，最順路。</h2>
+            <h2 id="access-title">搭車來喝咖啡</h2>
             <p>
-              搭火車到中壢站，或搭國光客運到中壢總站，下車步行幾分鐘就到。第一次來，建議直接用 Google 地圖導航到「買咖啡 MyCoffee」。
+              搭火車到中壢站，或搭國光客運到中壢總站，下車後用 Google 地圖搜尋「買咖啡 MyCoffee」，就能查看步行路線。
             </p>
             <dl className="hours" aria-label="營業時間">
               {hoursRows.map((r) => (
@@ -73,7 +77,8 @@ export default function VisitPage() {
                 </div>
               ))}
             </dl>
-            <p>早餐：{site.breakfast}。</p>
+            <p>早餐：{site.breakfast}。週末 10:00 開門，沒有早餐時段。</p>
+            <p>趕著搭車，可以先看<Link href="/breakfast">平日早餐</Link>，用 LINE 預訂後到店取餐。</p>
             <address className="visit-details">
               <div>
                 <ExternalLink href={site.links.maps}>Google 地圖導航</ExternalLink>
@@ -87,7 +92,7 @@ export default function VisitPage() {
 
         <section className="story-promises page-shell" aria-labelledby="stay-title">
           <p className="section-label">座位與包廂</p>
-          <h2 id="stay-title">想坐多久，就坐多久。</h2>
+          <h2 id="stay-title">讀書、用筆電，怎麼選位子？</h2>
           <ul>
             {stay.map((s) => (
               <li key={s.title}>

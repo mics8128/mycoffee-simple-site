@@ -87,7 +87,10 @@ export default function Home() {
           </div>
           <div>
             <p>
-              精品半手沖、美式、拿鐵，各種沖煮方式都有。{site.ordering}不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。平日早上 08:00–11:00 有 49 元起的早餐自由配，貝果、佛卡夏和甜點全天都能點；實際品項請以當日菜單為準。
+              精品半手沖、美式、拿鐵，各種沖煮方式都有。{site.ordering}不知道怎麼選沒關係，跟店員聊聊你喜歡的味道就好。
+            </p>
+            <p>
+              <Link href="/breakfast">平日早餐</Link>週二到週五 08:00–11:00 供應，49 元起自由配。貝果、佛卡夏和甜點全天都能點，實際品項請以當日菜單為準。
             </p>
             <p>
               喜歡店裡的咖啡，也可以帶<Link href="/coffee">咖啡豆或濾掛</Link>回家。
@@ -131,9 +134,12 @@ export default function Home() {
           </figure>
           <div className="space-copy">
             <p className="section-label">空間與包廂</p>
-            <h2 id="space-title">座位寬一點，聊天久一點。</h2>
+            <h2 id="space-title">來讀書，也來聊天。</h2>
             <p>
-              一個人停一下，或和朋友坐一會，座位都留得大而寬敞。人多的時候，店內有一間可容納 15 人的包廂，提供電視，可以聚會、看影片，也能當會議室使用。包廂與訂位細節，歡迎來電或用 LINE 詢問；怎麼來、能坐多久，請看<Link href="/visit">交通與來店指南</Link>。
+              想在中壢車站附近找個地方讀書、用筆電？店裡有大桌面和插座座位，目前不限時。假日或人多時若有調整，以現場公告為準。怎麼走、怎麼選位子，請看<Link href="/visit">交通與來店指南</Link>。
+            </p>
+            <p>
+              店裡另有一間附電視的包廂，適合聚會或開會。想約時間，請看<Link href="/meeting">15 人包廂洽詢</Link>。
             </p>
             <VisitDetails />
           </div>

@@ -328,10 +328,14 @@
   margin-top: 0.65rem;
 }
 
-.everyday > p {
+.everyday > div > p:not(.section-label) {
   max-width: 37rem;
   color: #504740;
   line-height: 1.8;
+}
+
+.everyday p + p {
+  margin-top: 0.75rem;
 }
 
 .text-link {
@@ -498,7 +502,7 @@
 
 .site-footer-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1fr 2fr;
   gap: clamp(1.5rem, 5vw, 4.5rem);
   align-items: end;
   padding-block: clamp(2rem, 4vw, 3.5rem);

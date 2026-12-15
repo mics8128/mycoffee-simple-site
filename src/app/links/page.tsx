@@ -164,6 +164,11 @@ export default function LinksPage() {
         </ul>
 
         <footer className="links-footer">
+          <nav aria-label="來店資訊">
+            <Link href="/visit">交通與來店</Link>
+            <Link href="/breakfast">平日早餐</Link>
+            <Link href="/meeting">15 人包廂洽詢</Link>
+          </nav>
           <Link href="/">mycoffeetaiwan.com</Link>
           <AnalyticsNotice />
         </footer>
