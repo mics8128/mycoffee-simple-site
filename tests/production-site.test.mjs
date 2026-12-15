@@ -115,7 +115,7 @@ test("the homepage exposes the approved visit-decision surface", async () => {
 
   assert.equal(response.status, 200)
   assert.match(html, /<html lang="zh-Hant"/)
-  assert.match(html, /想喝杯咖啡/)
+  assert.match(html, /走幾步路/)
   assert.match(html, /跟店員點餐，也可掃碼/)
   const hero = html.match(/<section class="hero page-shell"[^>]*>(.*?)<\/section>/s)?.[1]
   assert.ok(hero)
@@ -123,9 +123,10 @@ test("the homepage exposes the approved visit-decision surface", async () => {
     [expectedLinks.maps, "導航到店"],
     [expectedLinks.dripShop, "線上買濾掛"],
   ])
-  assert.match(hero, /蝦皮 10 入：藝妓或百韻，與門市節慶組合不同/)
+  assert.match(hero, /蝦皮濾掛 10 入・藝妓或百韻/)
+  assert.match(hero, /和店內節慶組合不同/)
   assert.match(hero, /中壢火車站步行約 5 分鐘/)
-  assert.match(hero, /12\/20、1\/1/)
+  assert.doesNotMatch(hero, /12\/20、1\/1/)
   assert.match(html, /15 人包廂/)
   assert.match(html, /週二～五/)
   assert.match(html, /08:00[–-]18:00/)

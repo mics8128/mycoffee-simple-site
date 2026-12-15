@@ -30,6 +30,9 @@ const structuredData = {
   ],
 }
 
+// 首屏只放固定時段；特殊公休日留在下方來店資訊。
+const heroHours = hoursRows.filter((r) => r.label !== site.hours.holidays.label)
+
 export default function Home() {
   return (
     <div className="counter-home">
@@ -39,10 +42,11 @@ export default function Home() {
         <section className="hero page-shell" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="hero-kicker">中壢咖啡廳・{site.access.walk}</p>
-            <h1 id="hero-title">想喝杯咖啡，<br />就到買咖啡坐坐。</h1>
+            <h1 id="hero-title">走幾步路，<br />來買咖啡坐坐。</h1>
             <p className="hero-address">{site.address.display}</p>
+            <p className="hero-landmark">{site.access.landmark}</p>
             <VisitActions />
-            <Hours />
+            <Hours rows={heroHours} />
           </div>
 
           <figure className="hero-image image-frame">
@@ -179,10 +183,10 @@ export default function Home() {
   )
 }
 
-function Hours() {
+function Hours({ rows = hoursRows }: { rows?: typeof hoursRows }) {
   return (
     <dl className="hours" aria-label="營業時間">
-      {hoursRows.map((r) => (
+      {rows.map((r) => (
         <div key={r.label}>
           <dt>{r.label}</dt>
           <dd>{r.display}</dd>
@@ -199,7 +203,7 @@ function VisitActions() {
         <ExternalLink className="action action--primary" href={site.links.maps}>導航到店</ExternalLink>
         <ExternalLink className="action action--secondary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
       </div>
-      <p className="shop-note">{site.dripShopNote}</p>
+      <p className="shop-note"><span>蝦皮濾掛 10 入・藝妓或百韻，</span><span>和店內節慶組合不同。</span></p>
     </>
   )
 }

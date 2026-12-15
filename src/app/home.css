@@ -180,8 +180,14 @@
 }
 
 .hero .hero-address {
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   font-weight: 650;
+}
+
+.hero .hero-landmark {
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .hours {
@@ -210,11 +216,11 @@
 }
 
 .hero .hours {
-  margin-top: 1.4rem;
+  margin-top: 1.5rem;
   border-top: 1px solid var(--line);
   padding-top: 1rem;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.65rem 1rem;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.5rem 1rem;
 }
 
 .visit-actions {
@@ -226,7 +232,7 @@
 .hero .visit-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 1rem;
+  margin-top: 1.4rem;
 }
 
 .hero .action {
@@ -244,6 +250,11 @@
   color: var(--muted);
   font-size: 0.875rem;
   text-wrap: balance;
+}
+
+/* 中文片語整段換行，避免「藝妓／或百韻」被拆開。 */
+.counter-home .shop-note span {
+  display: inline-block;
 }
 
 .visit .shop-note {
@@ -796,14 +807,6 @@
 
   .site-footer nav {
     justify-content: flex-start;
-  }
-}
-
-@media (min-width: 900px), (min-width: 410px) and (max-width: 680px) {
-  .hero .hours {
-    grid-template-columns: repeat(4, max-content);
-    justify-content: space-between;
-    gap: 0.5rem;
   }
 }
 
