@@ -225,7 +225,7 @@ export function pageGraph(type: string, path: string, name: string, description:
 export const faqs = [
   {
     q: "買咖啡 MyCoffee 在哪裡？營業時間是？",
-    a: `買咖啡位於${site.address.display}，${site.access.walk}、${site.access.landmark}。${hoursSummary}。特殊公休請看交通與來店頁的營業行事曆。`,
+    a: `買咖啡位於${site.address.display}，${site.access.walk}、${site.access.landmark}。營業時間與公休公告請看「交通與來店」頁的營業行事曆。`,
   },
   {
     q: "有早餐嗎？",
@@ -282,11 +282,4 @@ export const visitFaqs = [
     q: "包廂怎麼預約？要包場費嗎？",
     a: `包廂坐得下 ${capacity} 人，附電視。包廂不走一般訂位，請來電 ${site.displayPhone} 或傳 LINE，告訴店員日期、時段、人數和餐飲需求，費用依當次安排說明。`,
   },
-  // Only when there is a weekly closing day.
-  ...(site.hours.closed.days.length
-    ? [{
-      q: `${site.hours.closed.label}有開嗎？`,
-      a: `${site.hours.closed.label}公休。特殊公休日請看交通與來店頁的營業行事曆；臨時異動請看 Instagram 限時動態。`,
-    }]
-    : []),
 ] as const

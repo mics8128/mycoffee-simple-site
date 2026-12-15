@@ -4,6 +4,8 @@ import { once } from "node:events"
 import { createServer } from "node:net"
 import { after, before, test } from "node:test"
 
+import { closureDates, site } from "../src/config/site.ts"
+
 let origin
 let server
 let serverOutput = ""
@@ -126,15 +128,15 @@ test("the homepage exposes the approved visit-decision surface", async () => {
   assert.match(hero, /蝦皮濾掛 10 入・藝妓或百韻/)
   assert.match(hero, /和店內節慶組合不同/)
   assert.match(hero, /中壢火車站步行約 5 分鐘/)
-  assert.doesNotMatch(hero, /12\/20、1\/1/)
-  assert.match(html, /15 人包廂/)
-  assert.match(html, /週二～五/)
-  assert.match(html, /08:00[–-]18:00/)
-  assert.match(html, /週六日/)
-  assert.match(html, /10:00[–-]18:00/)
-  assert.match(html, /週一/)
-  assert.match(html, /12\/20、1\/1/)
-  assert.doesNotMatch(html, /09:00[–-]18:00|12:00[–-]18:00/)
+  assert(html.includes(`${site.capacity} 人包廂`))
+  const visit = html.match(/<section [^>]*id="visit"[^>]*>(.*?)<\/section>/s)?.[1]
+  assert.ok(visit)
+  const rows = [...site.hours.open]
+  if (site.hours.closed.days.length) rows.push(site.hours.closed)
+  assert.equal(hero.match(/<dt>/g)?.length, rows.length)
+  for (const row of rows) assert(hero.includes(row.label) && hero.includes(row.display))
+  assert.doesNotMatch(visit, /<dl\b/)
+  assert(hrefsFrom(visit).has("/visit#calendar"))
   assert.match(html, /桃園市中壢區中央東路 52 號/)
   assert.match(html, />查看最新菜單</)
   assert.match(html, />導航到店</)
@@ -167,18 +169,19 @@ test("the homepage exposes canonical search and verified cafe data", async () =>
   const html = await (await fetch(origin)).text()
 
   assert.match(html, /<link rel="canonical" href="https:\/\/mycoffeetaiwan\.com\/?"/)
-  assert.match(html, /<meta property="og:title" content="買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 15 人包廂"/)
+  assert(html.includes(`property="og:title" content="買咖啡 MyCoffee｜中壢咖啡廳・咖啡輕食、早餐與 ${site.capacity} 人包廂"`))
   assert.match(html, /<meta name="twitter:card" content="summary_large_image"/)
   assert.match(html, /application\/ld\+json/)
   assert.match(html, /"@type":"CafeOrCoffeeShop"/)
   assert.match(html, /"name":"買咖啡 MyCoffee \| 咖啡輕食"/)
   assert.match(html, /"telephone":"\+886-3-422-6209"/)
   assert.match(html, /"postalCode":"320"/)
-  assert.match(html, /"dayOfWeek":\["Tuesday","Wednesday","Thursday","Friday"\],"opens":"08:00","closes":"18:00"/)
-  assert.match(html, /"dayOfWeek":\["Saturday","Sunday"\],"opens":"10:00","closes":"18:00"/)
-  assert.doesNotMatch(html, /"Monday"/)
-  assert.match(html, /"validFrom":"2026-12-20","validThrough":"2026-12-20","opens":"00:00","closes":"00:00"/)
-  assert.match(html, /"validFrom":"2027-01-01","validThrough":"2027-01-01","opens":"00:00","closes":"00:00"/)
+  const graph = JSON.parse(html.match(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/s)[1])["@graph"]
+  const cafe = graph.find((node) => node["@type"] === "CafeOrCoffeeShop")
+  assert.deepEqual(cafe.openingHoursSpecification.map(({ dayOfWeek, opens, closes }) => [dayOfWeek, opens, closes]),
+    site.hours.open.map((row) => [row.days, row.opens, row.closes]))
+  assert.deepEqual((cafe.specialOpeningHoursSpecification ?? []).map(({ validFrom, validThrough, opens, closes }) =>
+    [validFrom, validThrough, opens, closes]), closureDates.map((date) => [date, date, "00:00", "00:00"]))
   assert.match(html, /"@type":"FAQPage"/)
   assert.match(html, /"slogan":"[^"\n]*店員點餐或掃碼/)
   assert.match(html, /"name":"掃碼點餐","value":true/)
@@ -215,7 +218,9 @@ test("llms.txt gives AI assistants the core brand facts", async () => {
   assert.match(response.headers.get("content-type"), /text\/plain/)
   assert.match(text, /^# 買咖啡 MyCoffee/)
   assert.match(text, /桃園市中壢區中央東路 52 號/)
-  assert.match(text, /15 人包廂/)
+  assert(text.includes(`${site.capacity} 人包廂`))
+  assert(text.includes("https://mycoffeetaiwan.com/visit#calendar"))
+  assert.doesNotMatch(text, /12\/20、1\/1/)
   assert.match(text, /法市咖啡/)
   assert.match(text, /^- 服務：內用、外帶；可直接跟店員點餐，也可掃碼，依個人習慣選擇。外送可在 Uber Eats、foodpanda 搜尋「買咖啡」點餐，品項與時段以平台顯示為準。$/m)
   assert.doesNotMatch(text, exclusiveOrdering)
@@ -326,6 +331,9 @@ test("every public page has its own title, description and canonical", async () 
     const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1]
 
     assert.equal(response.status, 200, path)
+    assert.equal(html.match(/\bid="calendar"/g)?.length ?? 0, path === "/visit" ? 1 : 0, path)
+    assert.doesNotMatch(html, /12\/20、1\/1/, path)
+    if (path === "/links" || path === "/story") assert(hrefsFrom(html).has("/visit#calendar"), path)
     assert(title && !titles.has(title), `${path} title: ${title}`)
     assert(hrefsFrom(html).has("/privacy"), path)
     assert.doesNotMatch(html, /googletagmanager\.com|google-analytics\.com/, path)
@@ -344,7 +352,8 @@ test("the visit guide answers how to get there and how long to stay", async () =
   assert.match(html, /中壢火車站步行約 5 分鐘/)
   assert.match(html, /國光客運中壢總站旁/)
   assert.match(html, /"@type":"FAQPage"/)
-  assert.match(html, /08:00–11:00/)
+  assert.match(html, /公休公告/)
+  assert(hrefsFrom(html).has("/breakfast"))
   assert.match(html, /插座/)
   assert.match(html, /不限時/)
   assert.match(html, /無低消/)
@@ -358,12 +367,14 @@ test("group enquiries and breakfast pickups lead to the right channels", async (
   assert(roomLinks.has("tel:+886-3-422-6209"))
   assert(roomLinks.has("https://line.me/R/ti/p/@925tnupb"))
   assert(!hrefsFrom(meeting).has(expectedLinks.reserve))
-  assert.match(main(meeting), /15 人/)
+  assert(main(meeting).replaceAll("<!-- -->", "").includes(`${site.capacity} 人`))
   assert.match(main(meeting), /電視/)
-  assert.match(main(breakfast), /08:00–11:00/)
-  assert.match(main(breakfast), /08:10/)
-  assert.match(main(breakfast), /49 元起/)
+  const menu = main(breakfast).replaceAll("<!-- -->", "")
+  assert(menu.includes(`${site.morning.opens}–${site.morning.closes}`))
+  assert(menu.includes(site.morning.pickup))
+  assert(menu.includes(`${site.morning.price} 元起`))
   assert(hrefsFrom(main(breakfast)).has("https://mai-coffee-breakfast.blackbean4096.chatgpt.site/"))
+  assert(menu.includes(`${site.morning.price + site.morning.latteUpgrade + site.morning.creamCheese} 元`))
 })
 
 test("the coffee page lists beans, drip bags and the holiday gift box", async () => {
