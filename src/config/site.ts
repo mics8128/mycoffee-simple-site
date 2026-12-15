@@ -250,7 +250,7 @@ export const faqs = [
   },
   {
     q: "可以買咖啡豆或濾掛咖啡嗎？",
-    a: `可以。濾掛咖啡${coffee.drip.made}，拆開掛上杯子、熱水注下去就能喝；門市有單包和 ${coffee.storeDripBox} 包裝的風味典藏濾掛盒，蝦皮有 ${coffee.drip.shopCount} 入${coffee.drip.shopPicks.map((p) => p.name).join("或")}。咖啡豆有 ${coffee.sizes.join(" 與 ")} 可選。品項與價格以門市與 iCHEF 菜單為準。`,
+    a: `可以。濾掛咖啡${coffee.drip.made}，拆開掛上杯緣、熱水注下去就能喝；門市有單包和 ${coffee.storeDripBox} 包入的風味典藏濾掛盒，蝦皮有 ${coffee.drip.shopCount} 入${coffee.drip.shopPicks.map((p) => p.name).join("或")}。咖啡豆有 ${coffee.sizes.join(" 與 ")} 可選。品項與價格以門市與 iCHEF 菜單為準。`,
   },
   {
     q: "到店怎麼點餐？",

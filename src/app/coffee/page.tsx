@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/coffee" },
-  openGraph: { title, description, url: "/coffee", images: ["/coffee/drip-bags-real.webp"] },
+  openGraph: { title, description, url: "/coffee", images: ["/coffee/drip-bags-upright.webp"] },
 }
 
 const structuredData = pageGraph("WebPage", "/coffee", title, description)
@@ -42,39 +42,35 @@ export default function CoffeePage() {
           <div className="drip-head">
             <p className="section-label">濾掛咖啡</p>
             <h2 id="drip-title">{drip.made}。</h2>
-            <p className="drip-lead">
-              家裡沒有磨豆機也沒關係。我們在店裡把豆子磨好、做成濾掛，你只要撕開、掛上杯子、倒熱水。
-            </p>
+            <p className="drip-lead">我們把店裡磨豆時的香氣，裝進一包剛好沖一杯的濾掛裡。</p>
           </div>
           <figure className="drip-photo image-frame">
             <Image
-              src="/coffee/drip-bags-real.webp"
-              alt="三款買咖啡濾掛咖啡包：義式、藝妓、納蘭荷，包裝貼有買咖啡標籤"
+              src="/coffee/drip-bags-upright.webp"
+              alt="義式、藝妓、納蘭荷三款買咖啡濾掛咖啡包並排，包裝貼有買咖啡標籤"
               fill
-              sizes="(max-width: 680px) 100vw, 40vw"
+              sizes="(max-width: 680px) 100vw, 50vw"
             />
             <p className="drip-stamp" aria-hidden="true">{drip.stamp.map((line) => <span key={line}>{line}</span>)}</p>
           </figure>
-          <div className="drip-body">
-            <ol className="drip-steps" aria-label="從店裡到你的杯子">
-              <li><strong>店裡磨豆</strong><span>磨豆機一轉，整間店都是咖啡香。</span></li>
-              <li><strong>回家拆袋</strong><span>撕開那一下，先聞到咖啡粉的香氣。</span></li>
-              <li><strong>注水</strong><span>熱水分幾次慢慢注，香氣跟著熱氣冒上來。</span></li>
-            </ol>
-            <div className="drip-pick">
-              <h3>蝦皮 {drip.shopCount} 入，挑一種口味</h3>
-              <ul>
-                {drip.shopPicks.map((p) => (
-                  <li key={p.name}><strong>{p.name}</strong><span>{p.taste}</span></li>
-                ))}
-              </ul>
-              <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
-              <p className="shop-note">{site.dripShopNote.map((phrase) => <span key={phrase}>{phrase}</span>)}</p>
-            </div>
-            <p className="drip-store">
-              想多試幾種，來門市買：可以單包買，或選 {storeDripBox} 包裝、口味隨機搭配的「風味典藏」濾掛盒。送禮另有固定組合的<a href="#gift">{gift.name}</a>。
-            </p>
+          <ol className="drip-steps" aria-label="從店裡到你的杯子">
+            <li><strong>店裡磨豆</strong><span>磨豆機一轉，整間店都是咖啡香。</span></li>
+            <li><strong>回家拆袋</strong><span>撕開先聞到咖啡粉的香氣，再把濾掛掛上杯緣。</span></li>
+            <li><strong>注水</strong><span>熱水分幾次慢慢注，香氣跟著熱氣冒上來。</span></li>
+          </ol>
+          <div className="drip-pick">
+            <h3>蝦皮 {drip.shopCount} 入，挑一種口味</h3>
+            <ul>
+              {drip.shopPicks.map((p) => (
+                <li key={p.name}><strong>{p.name}</strong><span>{p.taste}</span></li>
+              ))}
+            </ul>
+            <ExternalLink className="action action--primary" href={site.links.dripShop}>線上買濾掛</ExternalLink>
+            <p className="shop-note">{site.dripShopNote.map((phrase) => <span key={phrase}>{phrase}</span>)}</p>
           </div>
+          <p className="drip-store">
+            想多試幾種，來門市買：可以單包買，或選 {storeDripBox} 包入、口味隨機搭配的「風味典藏」濾掛盒。送禮另有固定組合的<a href="#gift">{gift.name}</a>。
+          </p>
         </section>
 
         <section className="story-promises page-shell" aria-labelledby="beans-title">

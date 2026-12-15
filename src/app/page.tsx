@@ -95,7 +95,7 @@ export default function Home() {
               <Link href="/breakfast">平日早餐</Link>{site.morning.price} 元起自由配，供應時段與預訂方式請看早餐頁。貝果、佛卡夏和甜點全天都能點，實際品項請以當日菜單為準。
             </p>
             <p className="everyday-drip">
-              想在家喝？濾掛{site.coffee.drip.made}，撕開、掛上杯子、倒熱水就好。
+              想在家喝？濾掛{site.coffee.drip.made}，撕開、掛上杯緣、倒熱水就好。
               <Link className="text-link" href="/coffee#drip">挑濾掛口味</Link>
             </p>
             <p className="menu-platform-note">
